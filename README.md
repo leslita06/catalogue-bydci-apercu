@@ -1,2 +1,3 @@
-# catalogue-bydci-apercu
-Aperçu protégé par mot de passe — BYD Côte d'Ivoire
+# Aperçu protégé
+
+Contenu chiffré, accessible avec mot de passe uniquement.
