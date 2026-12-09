@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>BYD SONG PLUS DM-i · Vue 3D (prototype)</title>
+<style>
+:root{--rouge:#D70C19;--gris:#686D71;--noir:#111214;--trait:#E3E4E6;--fond:#F5F5F6}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans","Helvetica Neue",Arial,sans-serif;color:var(--noir);background:#fff}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;border-bottom:1px solid var(--trait)}
+header img{height:20px}
+header span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
+.proto{background:var(--noir);color:#fff;font-size:12px;text-align:center;padding:7px 12px}
+main{max-width:1320px;margin:0 auto;padding:22px 24px 40px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,.8fr);gap:28px}
+@media(max-width:900px){main{grid-template-columns:1fr;padding:16px}}
+.sur{color:var(--rouge);font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin:0 0 6px}
+h1{font-size:clamp(28px,4vw,48px);line-height:1;margin:0 0 16px;text-transform:uppercase;letter-spacing:-.02em}
+.scene{position:relative;aspect-ratio:16/10;background:radial-gradient(ellipse at 50% 70%,#fff 0,#ECEDEE 70%);overflow:hidden}
+.scene iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.charge{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;color:var(--gris);font-size:13px;background:#F2F2F3;transition:opacity .5s}
+.charge.fin{opacity:0;pointer-events:none}
+.barre{width:180px;height:3px;background:var(--trait);overflow:hidden}
+.barre i{display:block;height:100%;width:0;background:var(--rouge);transition:width .3s}
+.aide{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:rgba(17,18,20,.85);color:#fff;font-size:12px;padding:7px 12px;white-space:nowrap;transition:opacity .6s;pointer-events:none}
+.repli{position:absolute;inset:0;display:none;cursor:ew-resize}
+.repli img{width:100%;height:100%;object-fit:contain}
+.scene.sans3d .repli{display:block}.scene.sans3d iframe,.scene.sans3d .charge{display:none}
+.barre-outils{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:12px}
+.vues{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--trait)}
+.vues button,.outil{font:600 12px inherit;font-family:inherit;text-transform:uppercase;letter-spacing:.06em;padding:10px 14px;background:#fff;border:0;border-right:1px solid var(--trait);color:var(--gris);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.vues button:last-child{border-right:0}
+.vues button.on{color:var(--noir);box-shadow:inset 0 -2px 0 var(--rouge)}
+.outil{border:1px solid var(--trait)}
+.outil.on{background:var(--noir);color:#fff;border-color:var(--noir)}
+.coloris{display:flex;align-items:center;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--trait);font-size:13px;flex-wrap:wrap}
+.coloris b{min-width:80px}
+.pastilles{display:flex;gap:10px}
+.pastille{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #c9cbce;background:var(--c);cursor:pointer}
+.pastille.on{box-shadow:0 0 0 2px var(--rouge)}
+.note{font-size:11.5px;color:var(--gris);line-height:1.5;margin-top:10px}
+aside .prix{font-size:13px;color:var(--gris);margin:0 0 2px}
+aside .prix strong{display:block;font-size:30px;color:var(--noir);letter-spacing:-.01em}
+.acc{font-size:16px;font-weight:700;margin:18px 0 12px}
+.atouts{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.atouts li{display:flex;gap:12px;align-items:center;padding:12px 14px;border-left:3px solid var(--rouge);background:var(--fond)}
+.atouts li .ic{color:var(--rouge)}
+.atouts strong{font-size:18px;display:block}
+.atouts span{font-size:12px;color:var(--gris)}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:20px;padding:16px;background:var(--rouge);color:#fff;text-decoration:none;font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:14px}
+.cta:hover{background:#A80913}
+.permis{font-size:12.5px;color:var(--gris);display:flex;gap:8px;align-items:center;margin-top:10px}
+.credit{grid-column:1/-1;font-size:11px;color:var(--gris);border-top:1px solid var(--trait);padding-top:12px}
+.credit a{color:inherit}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8"/></symbol>
+  <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M4 10h10M14 8l3 3v6a1.5 1.5 0 0 0 3 0V9l-3-3"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.7-1.3 1.8-2 3-2s2.3.7 3 2M14 10h4M14 13h3"/></symbol>
+</svg>
+
+<header><img src="../v1/assets/logo-byd-gris.png" alt="BYD"><span>Côte d'Ivoire</span></header>
+<div class="proto">Prototype de vue 3D · non publié · à valider avant tout usage</div>
+
+<main>
+  <section>
+    <p class="sur">Super hybride rechargeable</p>
+    <h1>SONG PLUS DM-i</h1>
+    <div class="scene" id="scene">
+      <iframe id="vue3d" title="BYD SONG PLUS DM-i en 3D" allow="autoplay; fullscreen; xr-spatial-tracking"></iframe>
+      <div class="charge" id="charge"><span>Chargement du véhicule en 3D…</span><div class="barre"><i id="barre"></i></div></div>
+      <div class="aide" id="aide"><svg class="ic"><use href="#i-rotate"/></svg>Glissez pour tourner autour · pincez ou molette pour zoomer</div>
+      <div class="repli" id="repli"><img id="repli-img" alt="BYD SONG PLUS DM-i"></div>
+    </div>
+    <div class="barre-outils">
+      <div class="vues" id="vues">
+        <button type="button" data-a="35" class="on">3/4 avant</button>
+        <button type="button" data-a="0">Face</button>
+        <button type="button" data-a="90">Profil</button>
+        <button type="button" data-a="150">3/4 arrière</button>
+        <button type="button" data-a="180">Arrière</button>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="outil" id="plein"><svg class="ic"><use href="#i-full"/></svg>Plein écran</button>
+      </div>
+    </div>
+    <div class="coloris">
+      <span>Teinte :</span><b id="teinte">Gris</b>
+      <div class="pastilles" id="pastilles"></div>
+    </div>
+    <p class="note" id="note-teinte">Teintes indicatives, d'après le nuancier BYD Côte d'Ivoire. La couleur réelle se découvre au showroom.</p>
+  </section>
+
+  <aside>
+    <p class="prix">Prix catalogue<strong>28 000 000 FCFA TTC</strong></p>
+    <p class="note" style="margin-top:0">Tarif en vigueur au 01/12/2026.</p>
+    <p class="acc">Le SUV familial qui va loin, très loin.</p>
+    <ul class="atouts">
+      <li><svg class="ic"><use href="#i-route"/></svg><div><strong>1 080 km</strong><span>d'autonomie totale (WLTP)</span></div></li>
+      <li><svg class="ic"><use href="#i-fuel"/></svg><div><strong>5 L</strong><span>aux 100 km</span></div></li>
+      <li><svg class="ic"><use href="#i-spark"/></svg><div><strong>217 cv</strong><span>de puissance</span></div></li>
+    </ul>
+    <a class="cta" href="../?modele=song-dmi">Réserver mon essai</a>
+    <p class="permis"><svg class="ic"><use href="#i-id"/></svg>Essai sur rendez-vous, permis de conduire obligatoire.</p>
+  </aside>
+
+  <p class="credit">Modèle 3D de démonstration : « 2024 BYD Seal U DM-i » (nom européen de la SONG PLUS DM-i) par 007, <a href="https://sketchfab.com/3d-models/2024-byd-seal-u-dm-i-c1ed22a7638a4cc3b9a4ad0b73d071f2" target="_blank" rel="noopener">Sketchfab</a>, licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a>. Modèle non officiel BYD, utilisé pour ce prototype uniquement. Données : catalogue BYD Côte d'Ivoire novembre 2026.</p>
+</main>
+
+<script src="https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js"></script>
+<script>
+(function () {
+  var UID = "c1ed22a7638a4cc3b9a4ad0b73d071f2";
+  var TEINTES = [["Gris", "#6F7073"], ["Gris fumé", "#A79E8E"], ["Blanc", "#F0F1F3"], ["Noir", "#1E2125"]];
+  var $ = function (id) { return document.getElementById(id); };
+  var api = null, cam0 = null, peinture = [], auto = true, angle = 35, boucle = null;
+  window.DIAG = { log: [] };
+
+  $("pastilles").innerHTML = TEINTES.map(function (t, i) {
+    return '<button type="button" class="pastille' + (i ? "" : " on") + '" data-i="' + i + '" style="--c:' + t[1] + '" title="' + t[0] + '" aria-label="Teinte ' + t[0] + '"></button>';
+  }).join("");
+
+  // ---------- repli : rotation photo officielle si la 3D est indisponible ----------
+  function repli(raison) {
+    DIAG.log.push("repli " + raison);
+    $("scene").classList.add("sans3d");
+    $("aide").innerHTML = '<svg class="ic"><use href="#i-rotate"/></svg>Glissez pour faire tourner (photos officielles)';
+    var n = 4, i = 0, img = $("repli-img");
+    function voir(k) { i = (k % n + n) % n; img.src = "../assets/m/song-dmi/v360-" + (i + 1) + ".webp"; }
+    voir(0);
+    var x0 = null, i0 = 0, el = $("repli");
+    el.addEventListener("pointerdown", function (e) { x0 = e.clientX; i0 = i; });
+    el.addEventListener("pointermove", function (e) { if (x0 !== null) voir(i0 + Math.round((x0 - e.clientX) / 60)); });
+    ["pointerup", "pointerleave"].forEach(function (t) { el.addEventListener(t, function () { x0 = null; }); });
+    document.querySelector(".vues").style.display = "none";
+    $("pastilles").style.display = "none"; $("teinte").textContent = "voir au showroom";
+  }
+
+  // ---------- caméra : orbite autour du véhicule ----------
+  function orbite(a, duree) {
+    if (!api || !cam0) return;
+    var t = cam0.target, p = cam0.position;
+    var dx = p[0] - t[0], dy = p[1] - t[1], r = Math.sqrt(dx * dx + dy * dy), a0 = Math.atan2(dy, dx);
+    var rad = a0 + a * Math.PI / 180;
+    api.setCameraLookAt([t[0] + r * Math.cos(rad), t[1] + r * Math.sin(rad), p[2]], t, duree === undefined ? 1.2 : duree);
+  }
+  function tourAuto(on) { auto = on; }
+
+  // ---------- teinte : couleur de la carrosserie ----------
+  function lin(hex) {
+    return [1, 3, 5].map(function (k) { var c = parseInt(hex.substr(k, 2), 16) / 255; return c <= .04045 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); });
+  }
+  function teinte(i) {
+    $("teinte").textContent = TEINTES[i][0];
+    document.querySelectorAll(".pastille").forEach(function (b, k) { b.classList.toggle("on", k === i); });
+    if (!api || !peinture.length) return;
+    var c = lin(TEINTES[i][1]);
+    peinture.forEach(function (m) {
+      if (m.channels.AlbedoPBR) { m.channels.AlbedoPBR.enable = true; m.channels.AlbedoPBR.color = c; }
+      if (m.channels.DiffuseColor) { m.channels.DiffuseColor.enable = true; m.channels.DiffuseColor.color = c; }
+      api.setMaterial(m);
+    });
+  }
+  function trouverPeinture(mats) {
+    DIAG.mats = mats.map(function (m) { var a = m.channels.AlbedoPBR || m.channels.DiffuseColor || {}; return m.name + "|" + JSON.stringify(a.color) + "|" + (a.texture ? "tex" : ""); });
+    var nom = /paint|body|carpaint|car_paint|车漆|车身|shell|exterior|外观|metal_?flake/i;
+    var p = mats.filter(function (m) { return nom.test(m.name) && !/glass|window|tire|tyre|rubber|chrome|light|lamp|interior|seat|logo|plate/i.test(m.name); });
+    DIAG.peinture = p.map(function (m) { return m.name; });
+    return p;
+  }
+
+  // ---------- démarrage du visualiseur ----------
+  if (typeof Sketchfab === "undefined") return repli("script");
+  var client = new Sketchfab("1.12.1", $("vue3d"));
+  client.init(UID, {
+    autostart: 1, preload: 1, autospin: 0.25, transparent: 1, camera: 0,
+    ui_controls: 0, ui_infos: 0, ui_watermark: 0, ui_stop: 0, ui_hint: 0, ui_settings: 0, ui_inspector: 0, ui_annotations: 0, ui_help: 0, ui_vr: 0, ui_ar: 0, ui_fullscreen: 0, ui_loading: 0, ui_theme: "dark",
+    success: function (a) {
+      api = a; api.start();
+      api.addEventListener("modelLoadProgress", function (e) { $("barre").style.width = Math.round((e.progress || 0) * 100) + "%"; });
+      api.addEventListener("viewerready", function () {
+        DIAG.log.push("pret");
+        api.getCameraLookAt(function (e, c) {
+          cam0 = c; DIAG.cam = c;
+          orbite(angle, 0);
+          setTimeout(function () { $("charge").classList.add("fin"); }, 400);
+        });
+        api.getMaterialList(function (e, mats) { peinture = trouverPeinture(mats || []); if (!peinture.length) { $("pastilles").style.opacity = .35; $("note-teinte").textContent = "Changement de teinte en 3D : à finaliser. Teintes indicatives, d'après le nuancier BYD Côte d'Ivoire."; } });
+      });
+      api.addEventListener("camerastart", function () { $("aide").style.opacity = 0; });
+    },
+    error: function (e) { repli(String(e)); }
+  });
+  setTimeout(function () { if (!cam0 && !$("scene").classList.contains("sans3d")) repli("delai"); }, 45000);
+
+  // ---------- commandes ----------
+  $("vues").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    document.querySelectorAll("#vues button").forEach(function (x) { x.classList.toggle("on", x === b); });
+    tourAuto(false); angle = +b.dataset.a; orbite(angle);
+  });
+  $("pastilles").addEventListener("click", function (e) { var b = e.target.closest(".pastille"); if (b) teinte(+b.dataset.i); });
+  $("plein").addEventListener("click", function () { var s = $("scene"); (s.requestFullscreen || s.webkitRequestFullscreen || function () {}).call(s); });
+  $("scene").addEventListener("pointerdown", function () { if (auto) tourAuto(false); $("aide").style.opacity = 0; });
+})();
+</script>
+</body>
+</html>
