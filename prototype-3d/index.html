@@ -145,6 +145,17 @@ aside .prix strong{display:block;font-size:30px;color:var(--noir);letter-spacing
     $("pastilles").style.display = "none"; $("teinte").textContent = "voir au showroom";
   }
 
+  // ---------- 3D sans pilotage (navigateur qui refuse le pilotage) : vue 3D seule ----------
+  function simple(raison) {
+    DIAG.log.push("simple " + raison);
+    var q = "autostart=1&preload=1&autospin=0.25&transparent=1&ui_controls=0&ui_infos=0&ui_watermark=0&ui_stop=0&ui_hint=0&ui_settings=0&ui_inspector=0&ui_help=0&ui_vr=0&ui_ar=0&ui_fullscreen=0&ui_annotations=0";
+    $("vue3d").src = "https://sketchfab.com/models/" + UID + "/embed?" + q;
+    $("vue3d").addEventListener("load", function () { setTimeout(function () { $("charge").classList.add("fin"); }, 1500); });
+    document.querySelector(".vues").style.display = "none";
+    $("pastilles").style.opacity = .35; $("note-teinte").textContent = "Teintes indicatives, d'après le nuancier BYD Côte d'Ivoire.";
+    cam0 = "simple";
+  }
+
   // ---------- caméra : orbite autour du véhicule ----------
   function orbite(a, duree) {
     if (!api || !cam0) return;
@@ -198,7 +209,7 @@ aside .prix strong{display:block;font-size:30px;color:var(--noir);letter-spacing
       });
       api.addEventListener("camerastart", function () { $("aide").style.opacity = 0; });
     },
-    error: function (e) { repli(String(e)); }
+    error: function (e) { simple(String(e)); }
   });
   setTimeout(function () { if (!cam0 && !$("scene").classList.contains("sans3d")) repli("delai"); }, 45000);
 
