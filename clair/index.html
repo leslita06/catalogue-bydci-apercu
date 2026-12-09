@@ -281,6 +281,50 @@ input.valide{border-color:#B8DCC8}
 .scene.mode-col{background:#fff}
 .scene.mode-col .scene__inner img{object-fit:contain}
 
+/* ===== v2.3 : harmonie, rotation, créneaux, permis, listes ===== */
+.filtre .nb{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:rgba(255,255,255,.14);font-size:11px}
+.filtre.actif .nb{background:rgba(54,65,79,.12)}
+.mod__carte img{object-fit:contain;background:#F4F5F7;padding:4px 6px}
+@media(min-width:1000px){
+  .carrousel{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));overflow:visible;gap:10px}
+  .mod{flex:none}
+}
+@media(max-width:999px){.carrousel{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}}
+.onglet[hidden]{display:none}
+.scene.mode-360{cursor:ew-resize}
+.scene__inner img.fondu{animation:fondu .6s ease}
+@keyframes fondu{from{opacity:.25;transform:scale(1.015)}to{opacity:1;transform:none}}
+.rotation{display:flex;align-items:center;gap:10px;margin:10px 2px 2px;font-size:12px;font-weight:600;color:var(--gris-2)}
+.rotation[hidden]{display:none}
+.rotation .ic{width:16px;height:16px;flex:none;color:#2563EB}
+.rotation span{flex:none}
+.rotation input{flex:1;accent-color:#2563EB;height:4px;cursor:ew-resize}
+.coloris__titre{display:flex;align-items:center;gap:8px}
+.coloris__titre .ic{width:18px;height:18px;flex:none;color:#2563EB}
+.fiche__prix span{display:inline-flex;align-items:center;gap:6px}
+.fiche__prix span .ic{width:15px;height:15px}
+.horaires{display:flex;align-items:center;gap:8px;margin:-4px 0 14px;padding:9px 12px;border-radius:12px;background:#F4F5F7;font-size:13px;color:#4a5360}
+.horaires .ic{width:17px;height:17px;flex:none;color:#2563EB}
+.horaires b{color:var(--ardoise)}
+.heures{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;flex:1}
+.heure span{text-align:center}
+.heures-groupe{align-items:flex-start}
+.heures-groupe small{padding-top:10px}
+.tel__indicatif{display:inline-flex;align-items:center;gap:6px}
+.tel__indicatif .ic{width:15px;height:15px}
+.saisie--liste select{width:100%;height:50px;padding:0 40px 0 42px;border:1.5px solid var(--trait);border-radius:12px;background:#fff;font:inherit;font-size:15px;color:var(--ardoise);appearance:none;-webkit-appearance:none;cursor:pointer}
+.saisie--liste select:invalid,.saisie--liste select option[disabled]{color:#9aa1ab}
+.saisie--liste select:focus{outline:none;border-color:#2563EB;box-shadow:0 0 0 4px rgba(37,99,235,.15)}
+.saisie .ic.chev{left:auto;right:14px;width:16px;height:16px}
+.permis{display:flex;gap:14px;align-items:flex-start;margin:22px 0 10px;padding:16px;border-radius:16px;background:#EEF3FE;border:1.5px solid #2563EB}
+.permis__icone{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#2563EB;color:#fff}
+.permis__icone .ic{width:24px;height:24px}
+.permis strong{display:block;font-size:15px;color:var(--ardoise);margin-bottom:3px}
+.permis span{font-size:13px;line-height:1.45;color:#4a5360}
+.case--permis{margin:0 0 14px;font-weight:700;color:var(--ardoise);font-size:13.5px}
+
+.ligne{grid-template-columns:1fr !important}
+
 /* ===== Variante « Clair » (v3) : blanc et gris, accent bleu, formes arrondies =====
    Inspiration : interfaces épurées type Pilo (Dribbble) ; harmonie de gris doux et d'un bleu franc
    dans l'esprit des associations de Sanzo Wada. Le bleu n'est pas une couleur de la charte BYD : à valider. */
@@ -358,7 +402,13 @@ body{background:var(--fond)}
       <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
       <symbol id="i-id" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.5"/><path d="M14 10h4M14 14h4"/></symbol>
       <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
-      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.8-.5-1.1.2-2.2 1.4-2.2H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
       <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
       <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></symbol>
       <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
@@ -387,7 +437,7 @@ body{background:var(--fond)}
       <h1 class="titre">Prenez le volant.<br><span>Ressentez la différence BYD.</span></h1>
 
       <div class="filtres" aria-label="Filtrer par énergie">
-        <button type="button" class="filtre actif" data-filtre="tous">Toute la gamme</button>
+        <button type="button" class="filtre actif" data-filtre="tous"><svg class="ic"><use href="#i-grid"/></svg>Toute la gamme</button>
         <button type="button" class="filtre" data-filtre="ev"><svg class="ic"><use href="#i-bolt"/></svg>100 % électrique</button>
         <button type="button" class="filtre" data-filtre="dm"><svg class="ic"><use href="#i-leaf"/></svg>Super hybride rechargeable</button>
       </div>
@@ -396,20 +446,21 @@ body{background:var(--fond)}
       <div class="studio" id="studio">
         <div class="studio__onglets" role="tablist">
           <button type="button" class="onglet actif" data-vue="v360"><svg class="ic"><use href="#i-rotate"/></svg>Vue 360°</button>
-          <button type="button" class="onglet" data-vue="gal">Galerie</button>
-          <button type="button" class="onglet" data-vue="int">Intérieur</button>
+          <button type="button" class="onglet" data-vue="gal"><svg class="ic"><use href="#i-image"/></svg>Galerie</button>
+          <button type="button" class="onglet" data-vue="int"><svg class="ic"><use href="#i-seat"/></svg>Intérieur</button>
         </div>
         <div class="scene" id="scene">
           <div class="scene__inner" id="scene-inner"><img id="scene-img" src="" alt="" draggable="false"></div>
           <button type="button" class="scene__nav scene__nav--g" id="prec" aria-label="Photo précédente"><svg class="ic"><use href="#i-left"/></svg></button>
           <button type="button" class="scene__nav scene__nav--d" id="suiv" aria-label="Photo suivante"><svg class="ic"><use href="#i-right"/></svg></button>
           <button type="button" class="scene__plein" id="plein" aria-label="Plein écran"><svg class="ic"><use href="#i-expand"/></svg></button>
-          <div class="scene__aide" id="scene-aide"><svg class="ic"><use href="#i-rotate"/></svg>Glissez pour tourner · double-clic pour zoomer</div>
+          <div class="scene__aide" id="scene-aide"><svg class="ic"><use href="#i-rotate"/></svg>Passez la souris ou glissez pour faire tourner</div>
           <div class="scene__points" id="scene-points"></div>
         </div>
+        <div class="rotation" id="rotation"><svg class="ic"><use href="#i-rotate"/></svg><input type="range" id="rot" min="0" max="4" step="1" value="0" aria-label="Faire tourner le véhicule"><span>Faites-le tourner</span></div>
         <div class="vignettes" id="vignettes"></div>
         <div class="coloris" id="coloris">
-          <span class="coloris__titre">Coloris <b id="coloris-nom">Choisissez une teinte</b></span>
+          <span class="coloris__titre"><svg class="ic"><use href="#i-palette"/></svg>Coloris <b id="coloris-nom">Choisissez une teinte</b></span>
           <div class="coloris__pastilles" id="coloris-pastilles"></div>
         </div>
       </div>
@@ -424,7 +475,7 @@ body{background:var(--fond)}
         </div>
         <ul class="atouts" id="fiche-atouts"></ul>
         <div class="fiche__prix">
-          <span>Prix catalogue</span>
+          <span><svg class="ic"><use href="#i-tag"/></svg>Prix catalogue</span>
           <strong id="fiche-prix"></strong>
           <small>TTC · tarif en vigueur au 01/12/2026</small>
         </div>
@@ -452,6 +503,7 @@ body{background:var(--fond)}
 
         <fieldset class="etape">
           <legend><span class="etape__num">1</span>Quand venez-vous ?</legend>
+          <p class="horaires"><svg class="ic"><use href="#i-clock"/></svg>Essais du <b>lundi au vendredi, de 7 h 30 à 17 h</b></p>
           <div class="jours-cadre">
             <button type="button" class="jours__fleche" id="jours-g" aria-label="Jours précédents"><svg class="ic"><use href="#i-left"/></svg></button>
             <div class="jours" id="jours" role="radiogroup" aria-label="Jour de l'essai"></div>
@@ -484,16 +536,15 @@ body{background:var(--fond)}
           <div class="ligne">
             <div class="champ">
               <label for="telephone">Téléphone</label>
-              <div class="tel"><span class="tel__indicatif">+225</span>
+              <div class="tel"><span class="tel__indicatif"><svg class="ic"><use href="#i-phone"/></svg>+225</span>
                 <input type="tel" id="telephone" name="telephone" inputmode="numeric" autocomplete="tel-national" placeholder="07 00 00 00 00" maxlength="14"></div>
               <p class="aide">10 chiffres · nous vous appelons pour confirmer.</p>
               <p class="erreur" id="err-telephone" hidden>Numéro ivoirien à 10 chiffres, commençant par 01, 05, 07, 21, 25 ou 27.</p>
             </div>
             <div class="champ">
-              <label for="ville">Ville</label>
-              <div class="saisie"><svg class="ic"><use href="#i-city"/></svg><input type="text" id="ville" name="ville" list="villes" autocomplete="address-level2" maxlength="60" placeholder="Abidjan"></div>
-              <datalist id="villes"><option value="Abidjan"><option value="Bingerville"><option value="Grand-Bassam"><option value="Anyama"><option value="Yamoussoukro"><option value="Bouaké"><option value="San-Pédro"><option value="Daloa"><option value="Korhogo"><option value="Man"><option value="Gagnoa"><option value="Abengourou"></datalist>
-              <p class="erreur" id="err-ville" hidden>Indiquez votre ville.</p>
+              <label for="ville">Commune ou ville</label>
+              <div class="saisie saisie--liste"><svg class="ic"><use href="#i-city"/></svg><select id="ville" name="ville" autocomplete="address-level2"><option value="" disabled selected>Choisissez</option><optgroup label="Abidjan et environs"><option value="Abidjan – Abobo">Abobo</option><option value="Abidjan – Adjamé">Adjamé</option><option value="Abidjan – Attécoubé">Attécoubé</option><option value="Abidjan – Cocody">Cocody</option><option value="Abidjan – Koumassi">Koumassi</option><option value="Abidjan – Marcory">Marcory</option><option value="Abidjan – Plateau">Plateau</option><option value="Abidjan – Port-Bouët">Port-Bouët</option><option value="Abidjan – Treichville">Treichville</option><option value="Abidjan – Yopougon">Yopougon</option><option value="Anyama">Anyama</option><option value="Bingerville">Bingerville</option><option value="Songon">Songon</option></optgroup><optgroup label="Autres villes"><option>Grand-Bassam</option><option>Assinie</option><option>Jacqueville</option><option>Dabou</option><option>Yamoussoukro</option><option>Bouaké</option><option>San-Pédro</option><option>Daloa</option><option>Korhogo</option><option>Man</option><option>Gagnoa</option><option>Abengourou</option><option>Autre ville</option></optgroup></select><svg class="ic chev"><use href="#i-chev"/></svg></div>
+              <p class="erreur" id="err-ville" hidden>Choisissez votre commune ou votre ville.</p>
             </div>
           </div>
           <div class="champ">
@@ -503,11 +554,18 @@ body{background:var(--fond)}
           </div>
         </fieldset>
 
+        <div class="permis">
+          <div class="permis__icone"><svg class="ic"><use href="#i-id"/></svg></div>
+          <div><strong>Permis de conduire obligatoire</strong><span>Présentez votre permis de conduire valide à l'accueil le jour de l'essai : sans permis, l'essai ne peut pas avoir lieu.</span></div>
+        </div>
+        <label class="case case--permis"><input type="checkbox" id="permis" name="permis"><span>Je viendrai avec mon permis de conduire valide.</span></label>
+        <p class="erreur" id="err-permis" hidden>Le permis de conduire est indispensable pour faire l'essai.</p>
+
         <div class="lieu">
           <div class="lieu__icone"><svg class="ic"><use href="#i-pin"/></svg></div>
           <div class="lieu__texte">
             <strong>BYD CI · Route de l'Aéroport, Abidjan</strong>
-            <span><svg class="ic"><use href="#i-id"/></svg>Le jour J, venez avec votre permis de conduire.</span>
+            <span><svg class="ic"><use href="#i-clock"/></svg>Lundi – vendredi · 7 h 30 – 17 h</span>
           </div>
           <a class="bouton-sec" id="lien-itineraire" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-route"/></svg>Itinéraire</a>
         </div>
@@ -641,9 +699,13 @@ body{background:var(--fond)}
     var l = document.createElement("label");
     l.className = "mod"; l.dataset.type = m.type;
     l.innerHTML = '<input type="radio" name="modele" value="' + m.id + '" aria-label="' + esc(m.nom) + '">' +
-      '<span class="mod__carte"><img loading="lazy" src="' + photo(m, NB[m.photos].v360 ? "v360" : "gal", 0, true) + '" alt="">' +
+      '<span class="mod__carte"><img loading="lazy" src="../assets/m/' + m.photos + '/carte.webp" alt="">' +
       '<span class="mod__nom">' + esc(m.nom) + '</span><span class="mod__prix">' + prix(m.prix) + "</span></span>";
     carrousel.appendChild(l);
+  });
+  document.querySelectorAll(".filtre").forEach(function (b) {
+    var f = b.dataset.filtre, n = MODELES.filter(function (m) { return f === "tous" || m.type === f; }).length;
+    b.insertAdjacentHTML("beforeend", '<span class="nb">' + n + "</span>");
   });
   carrousel.addEventListener("change", function (e) { if (e.target.name === "modele") choisir(trouver(e.target.value), true); });
 
@@ -681,9 +743,9 @@ body{background:var(--fond)}
     }).join("");
     $("coloris").hidden = !NB[m.photos].col;
     $("resume-nom").textContent = "BYD " + m.nom;
-    $("resume-img").src = photo(m, NB[m.photos].v360 ? "v360" : "gal", 0, true);
+    $("resume-img").src = "../assets/m/" + m.photos + "/carte.webp";
     var a360 = NB[m.photos].v360 > 1;
-    document.querySelector('.onglet[data-vue="v360"]').disabled = !a360;
+    ["v360", "gal", "int"].forEach(function (v) { document.querySelector('.onglet[data-vue="' + v + '"]').hidden = !(v === "v360" ? a360 : NB[m.photos][v]); });
     montrerVue(a360 ? "v360" : "gal", 0);
     // préchargement des vues 360°
     for (var i = 0; i < NB[m.photos].v360; i++) { var im = new Image(); im.src = photo(m, "v360", i); }
@@ -693,7 +755,7 @@ body{background:var(--fond)}
   /* ---------- Studio : 360°, galerie, intérieur ---------- */
   var scene = $("scene"), sceneImg = $("scene-img"), inner = $("scene-inner");
   document.querySelectorAll(".onglet").forEach(function (o) {
-    o.addEventListener("click", function () { if (!o.disabled) montrerVue(o.dataset.vue, 0); });
+    o.addEventListener("click", function () { if (!o.disabled) { touche = true; arreterAuto(); montrerVue(o.dataset.vue, 0); } });
   });
   $("coloris-pastilles").addEventListener("click", function (e) {
     var b = e.target.closest(".pastille"); if (!b) return;
@@ -714,13 +776,21 @@ body{background:var(--fond)}
       $("vignettes").appendChild(b);
     }
     $("scene-points").innerHTML = new Array(n + 1).join("<i></i>");
+    $("rotation").hidden = vue !== "v360";
+    $("rot").max = Math.max(0, n - 1);
     afficher(i);
+    if (!touche) demarrerAuto();
   }
-  $("vignettes").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) afficher(+b.dataset.i); });
+  $("vignettes").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { arreterAuto(); touche = true; afficher(+b.dataset.i); } });
   function afficher(i) {
     var n = NB[etat.modele.photos][etat.vue];
     etat.index = (i + n) % n;
-    sceneImg.src = photo(etat.modele, etat.vue, etat.index);
+    var src = photo(etat.modele, etat.vue, etat.index);
+    if (sceneImg.getAttribute("src") !== src) {
+      sceneImg.src = src;
+      if (etat.vue !== "v360") { sceneImg.classList.remove("fondu"); void sceneImg.offsetWidth; sceneImg.classList.add("fondu"); }
+    }
+    $("rot").value = etat.index;
     sceneImg.alt = "BYD " + etat.modele.nom + (etat.vue === "int" ? ", intérieur" : "");
     $("vignettes").querySelectorAll("button").forEach(function (b, k) { b.classList.toggle("on", k === etat.index); });
     $("scene-points").querySelectorAll("i").forEach(function (p, k) { p.classList.toggle("on", k === etat.index); });
@@ -729,24 +799,31 @@ body{background:var(--fond)}
     $("coloris-nom").textContent = etat.vue === "col" && cols[etat.index] ? cols[etat.index][0] : "Choisissez une teinte";
     if (etat.vue === "col" && cols[etat.index]) sceneImg.alt = "BYD " + etat.modele.nom + ", coloris " + cols[etat.index][0];
   }
-  $("prec").addEventListener("click", function () { afficher(etat.index - 1); });
-  $("suiv").addEventListener("click", function () { afficher(etat.index + 1); });
+  $("prec").addEventListener("click", function () { arreterAuto(); touche = true; afficher(etat.index - 1); });
+  $("suiv").addEventListener("click", function () { arreterAuto(); touche = true; afficher(etat.index + 1); });
 
   // Glisser pour tourner (360°) ou changer de photo ; effet de profondeur au survol
   var depart = null, idxDepart = 0;
   scene.addEventListener("pointerdown", function (e) {
     if (e.target.closest("button")) return;
     depart = e.clientX; idxDepart = etat.index; scene.setPointerCapture(e.pointerId);
-    $("scene-aide").style.opacity = 0; arreterAuto();
+    $("scene-aide").style.opacity = 0; arreterAuto(); touche = true;
   });
+  $("rot").addEventListener("input", function (e) { arreterAuto(); touche = true; $("scene-aide").style.opacity = 0; afficher(+e.target.value); });
   scene.addEventListener("pointermove", function (e) {
     var r = scene.getBoundingClientRect();
+    if (depart === null && e.pointerType === "mouse" && etat.vue === "v360") {
+      var nn = NB[etat.modele.photos].v360, fx = Math.min(.999, Math.max(0, (e.clientX - r.left - r.width * .08) / (r.width * .84)));
+      var cible = Math.floor(fx * nn);
+      if (cible !== etat.index) { arreterAuto(); touche = true; $("scene-aide").style.opacity = 0; afficher(cible); }
+      return;
+    }
     if (depart === null && e.pointerType === "mouse") {
       var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
       inner.style.transform = "rotateY(" + (x * 6) + "deg) rotateX(" + (-y * 5) + "deg) scale(1.03)";
     }
     if (depart === null) return;
-    var pas = etat.vue === "v360" ? r.width / (NB[etat.modele.photos].v360 * 1.2) : r.width / 4;
+    var pas = etat.vue === "v360" ? r.width / (NB[etat.modele.photos].v360 * 2) : r.width / 5;
     var d = Math.round((depart - e.clientX) / pas);
     if (etat.vue !== "v360") d = Math.max(-1, Math.min(1, d));
     if (idxDepart + d !== etat.index) afficher(idxDepart + d);
@@ -771,15 +848,11 @@ body{background:var(--fond)}
   });
 
   // Rotation automatique douce au chargement
-  var auto = null;
+  var auto = null, touche = false;
   function demarrerAuto() {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var tours = 0;
-    auto = setInterval(function () {
-      if (etat.vue !== "v360") return;
-      afficher(etat.index + 1);
-      if (++tours >= NB[etat.modele.photos].v360 * 2) arreterAuto();
-    }, 1400);
+    arreterAuto();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || etat.vue === "col") return;
+    auto = setInterval(function () { if (!document.hidden) afficher(etat.index + 1); }, etat.vue === "v360" ? 1100 : 3800);
   }
   function arreterAuto() { if (auto) { clearInterval(auto); auto = null; } }
 
@@ -803,6 +876,7 @@ body{background:var(--fond)}
     for (var k = 1; k <= CONFIG.horizonJours; k++) {
       var j = new Date(d); j.setDate(d.getDate() + k);
       var ferme = CONFIG.joursFermes.indexOf(j.getDay()) > -1;
+      if (ferme) continue;
       var l = document.createElement("label"); l.className = "jour";
       l.innerHTML = '<input type="radio" name="jour" value="' + iso(j) + '"' + (ferme ? " disabled" : "") + ' aria-label="' + j.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }) + '">' +
         "<span><small>" + (k === 1 ? "Demain" : JOURS[j.getDay()]) + "</small><b>" + j.getDate() + "</b><em>" + MOIS[j.getMonth()] + "</em></span>";
@@ -829,9 +903,15 @@ body{background:var(--fond)}
     if (t.name === "heure") { etat.heure = t.value; cacher("err-heure"); }
     if (t.name === "profil") { $("champ-entreprise").hidden = t.value !== "Entreprise"; cacher("err-profil"); }
     if (t.id === "consentement" && t.checked) cacher("err-consentement");
+    if (t.id === "permis" && t.checked) cacher("err-permis");
     majProgression(); majRecap(); sauver();
   });
-  construireHeures();
+  (function premierJour() {
+    var f = joursBox.querySelector("input");
+    if (!f) return construireHeures();
+    f.checked = true; etat.jour = f.value; construireHeures();
+    $("jour-choisi").textContent = dateLisible(f.value);
+  })();
 
   /* ---------- Saisie ---------- */
   var PREFIXES = ["01", "05", "07", "21", "25", "27"];
@@ -845,6 +925,7 @@ body{background:var(--fond)}
   });
   ["nom", "ville", "email", "entreprise"].forEach(function (id) {
     $(id).addEventListener("input", function () { majProgression(); sauver(); });
+    $(id).addEventListener("change", function () { if (id === "ville" && $(id).value) cacher("err-ville"); majProgression(); sauver(); });
   });
   function emailOk(v) { return !v || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
 
@@ -854,7 +935,7 @@ body{background:var(--fond)}
 
   function majProgression() {
     var pts = [!!etat.modele, !!etat.jour, !!etat.heure, !!valeur("profil"), $("nom").value.trim().length > 2,
-      telOk($("telephone").value.replace(/\D/g, "")), $("ville").value.trim().length > 1, $("consentement").checked];
+      telOk($("telephone").value.replace(/\D/g, "")), $("ville").value.trim().length > 1, $("permis").checked, $("consentement").checked];
     var ok = pts.filter(Boolean).length;
     $("barre").style.width = Math.round(ok / pts.length * 100) + "%";
   }
@@ -896,6 +977,7 @@ body{background:var(--fond)}
     if ($("nom").value.trim().length < 3) echec("err-nom", $("nom")); else { cacher("err-nom"); $("nom").removeAttribute("aria-invalid"); }
     if (!telOk($("telephone").value.replace(/\D/g, ""))) echec("err-telephone", $("telephone")); else cacher("err-telephone");
     if ($("ville").value.trim().length < 2) echec("err-ville", $("ville")); else { cacher("err-ville"); $("ville").removeAttribute("aria-invalid"); }
+    if (!$("permis").checked) echec("err-permis", $("permis")); else cacher("err-permis");
     if (!emailOk($("email").value.trim())) echec("err-email", $("email")); else { cacher("err-email"); $("email").removeAttribute("aria-invalid"); }
     if (!$("consentement").checked) echec("err-consentement", $("consentement")); else cacher("err-consentement");
     if (premier) { premier.scrollIntoView({ behavior: "smooth", block: "center" }); if (premier.focus) premier.focus({ preventScroll: true }); }
