@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Réserver un essai | BYD Côte d'Ivoire</title>
+  <meta name="description" content="Réservez votre essai d'un véhicule BYD 100 % électrique ou super hybride rechargeable, sur le site BYD Côte d'Ivoire de l'aéroport.">
+  <meta name="theme-color" content="#36414F">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+/* BYD Côte d'Ivoire — formulaire de réservation d'essai
+   Charte : ardoise #36414F, orange #FF751F (action), blanc, noir #232222, Montserrat */
+:root {
+  --ardoise: #36414F;
+  --ardoise-fonce: #2A333E;
+  --orange: #FF751F;
+  --orange-fonce: #E5600C;
+  --noir: #232222;
+  --gris: #6B7480;
+  --gris-clair: #E6E9ED;
+  --fond: #F4F5F7;
+  --blanc: #FFFFFF;
+  --erreur: #C62828;
+  --rayon: 14px;
+  --ombre: 0 10px 40px rgba(35, 34, 34, .12);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: "Montserrat", Arial, sans-serif;
+  color: var(--noir);
+  background: var(--fond);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+img { max-width: 100%; height: auto; display: block; }
+
+/* Bandeau haut */
+.topbar {
+  background: var(--ardoise);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px clamp(16px, 4vw, 48px);
+}
+.topbar__logo img { width: 104px; }
+.topbar__pays { color: #fff; font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+
+/* Mise en page */
+.page {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 48px) 48px;
+  display: grid;
+  gap: 24px;
+}
+@media (min-width: 960px) {
+  .page { grid-template-columns: 5fr 6fr; align-items: start; padding-top: 40px; gap: 40px; }
+  .vitrine { position: sticky; top: 24px; }
+}
+
+/* Vitrine */
+.vitrine {
+  background: linear-gradient(160deg, var(--ardoise) 0%, var(--ardoise-fonce) 100%);
+  color: #fff;
+  border-radius: 0 0 var(--rayon) var(--rayon);
+  margin: 0 calc(-1 * clamp(16px, 4vw, 48px));
+  padding: 24px clamp(16px, 4vw, 48px) 28px;
+  overflow: hidden;
+}
+@media (min-width: 960px) {
+  .vitrine { margin: 0; border-radius: var(--rayon); padding: 36px; }
+}
+.vitrine__surtitre { margin: 0 0 4px; color: var(--orange); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.vitrine__titre { margin: 0 0 20px; font-size: clamp(26px, 4vw, 38px); font-weight: 700; line-height: 1.15; }
+.vitrine__auto { margin: 0; }
+.vitrine__auto img {
+  width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+  border-radius: 10px; background: #fff;
+  transition: opacity .35s ease, transform .5s ease;
+}
+.vitrine__auto.change img { opacity: 0; transform: translateX(16px) scale(.98); }
+.vitrine__auto.sans-photo img { display: none; }
+.vitrine__auto.sans-photo::before {
+  min-height: 120px;
+  content: attr(data-nom);
+  display: grid; place-items: center;
+  aspect-ratio: 16 / 9; border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.18);
+  font-size: clamp(22px, 3vw, 30px); font-weight: 700; letter-spacing: .04em;
+  background: radial-gradient(circle at 50% 120%, rgba(255,117,31,.28), transparent 60%);
+}
+.vitrine__auto figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+.vitrine__nom { font-size: 20px; font-weight: 700; }
+.badge {
+  font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
+}
+.vitrine__prix { margin: 14px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.vitrine__prix span { font-size: 13px; opacity: .8; }
+.vitrine__prix strong { font-size: 20px; }
+.vitrine__note { margin: 4px 0 0; font-size: 12px; opacity: .65; }
+
+/* Carte formulaire */
+.carte {
+  background: var(--blanc);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  padding: clamp(20px, 4vw, 36px);
+}
+.etape { border: 0; margin: 0 0 28px; padding: 0; min-width: 0; }
+.etape legend {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 17px; font-weight: 700; color: var(--ardoise);
+  margin-bottom: 14px; padding: 0;
+}
+.etape__num {
+  display: inline-grid; place-items: center;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--ardoise); color: #fff; font-size: 13px;
+}
+
+/* Choix du modèle */
+.modeles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (min-width: 560px) { .modeles { grid-template-columns: repeat(4, 1fr); } }
+.modele { position: relative; }
+.modele input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.modele span {
+  display: flex; flex-direction: column; gap: 2px; height: 100%;
+  padding: 10px 12px; border: 1.5px solid var(--gris-clair); border-radius: 10px;
+  font-size: 13px; font-weight: 600; line-height: 1.25; cursor: pointer;
+  transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.modele small { font-size: 11px; font-weight: 500; color: var(--gris); }
+.modele input:hover + span { border-color: var(--gris); }
+.modele input:checked + span { border-color: var(--orange); background: #FFF4EC; box-shadow: 0 0 0 1px var(--orange); }
+.modele input:focus-visible + span { outline: 3px solid var(--ardoise); outline-offset: 2px; }
+
+/* Champs */
+.ligne { display: grid; gap: 0 16px; }
+@media (min-width: 560px) { .ligne { grid-template-columns: 1fr 1fr; } }
+.champ { margin-bottom: 16px; min-width: 0; }
+label, .label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.facultatif { font-weight: 400; color: var(--gris); }
+input[type="text"], input[type="tel"], input[type="date"] {
+  width: 100%; height: 48px; padding: 0 14px;
+  font: inherit; font-size: 16px; color: var(--noir);
+  border: 1.5px solid var(--gris-clair); border-radius: 10px; background: #fff;
+  transition: border-color .15s, box-shadow .15s;
+}
+input:focus { outline: none; border-color: var(--ardoise); box-shadow: 0 0 0 3px rgba(54,65,79,.15); }
+input[aria-invalid="true"] { border-color: var(--erreur); }
+.tel { display: flex; }
+.tel__indicatif {
+  display: grid; place-items: center; padding: 0 12px;
+  background: var(--fond); border: 1.5px solid var(--gris-clair); border-right: 0;
+  border-radius: 10px 0 0 10px; font-weight: 600; font-size: 15px; color: var(--ardoise);
+}
+.tel input { border-radius: 0 10px 10px 0; }
+.aide { margin: 6px 0 0; font-size: 12px; color: var(--gris); }
+.erreur { margin: 6px 0 0; font-size: 13px; font-weight: 500; color: var(--erreur); }
+
+/* Boutons segmentés */
+.segment { display: flex; gap: 8px; }
+.segment label { flex: 1; margin: 0; position: relative; }
+.segment input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.segment span {
+  display: grid; place-items: center; height: 48px;
+  border: 1.5px solid var(--gris-clair); border-radius: 10px;
+  font-size: 14px; font-weight: 600; cursor: pointer; transition: all .15s;
+}
+.segment input:checked + span { border-color: var(--ardoise); background: var(--ardoise); color: #fff; }
+.segment input:focus-visible + span { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+.piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Rappel lieu et permis */
+.rappel {
+  display: flex; gap: 12px; align-items: flex-start;
+  background: var(--fond); border-left: 4px solid var(--orange);
+  border-radius: 10px; padding: 14px 16px; margin-bottom: 20px;
+}
+.rappel svg { flex: none; width: 22px; height: 22px; fill: var(--orange); margin-top: 1px; }
+.rappel p { margin: 0; font-size: 14px; }
+
+/* Consentement */
+.consentement { margin-bottom: 20px; }
+.case { display: flex; gap: 12px; align-items: flex-start; font-weight: 400; font-size: 13px; color: #3c4450; cursor: pointer; }
+.case input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--orange); }
+
+/* Bouton principal */
+.bouton {
+  width: 100%; height: 56px; border: 0; border-radius: 999px;
+  background: var(--orange); color: #fff;
+  font: inherit; font-size: 16px; font-weight: 700; letter-spacing: .02em;
+  cursor: pointer; transition: background .15s, transform .1s;
+}
+.bouton:hover { background: var(--orange-fonce); }
+.bouton:active { transform: scale(.99); }
+.bouton:focus-visible { outline: 3px solid var(--ardoise); outline-offset: 3px; }
+.bouton[disabled] { opacity: .6; cursor: progress; }
+.erreur--envoi { text-align: center; }
+
+/* Confirmation */
+.confirmation { text-align: center; }
+.confirmation:focus { outline: none; }
+.confirmation__icone {
+  width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 30px; font-weight: 700;
+  background: var(--orange); color: #fff;
+}
+.confirmation h2 { margin: 0 0 20px; font-size: 22px; color: var(--ardoise); }
+.recap { margin: 0 0 20px; text-align: left; border-top: 1px solid var(--gris-clair); }
+.recap div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--gris-clair); }
+.recap dt { color: var(--gris); font-size: 14px; }
+.recap dd { margin: 0; font-weight: 600; font-size: 14px; text-align: right; }
+.apercu { margin-top: 16px; font-size: 12px; color: var(--gris); }
+
+/* Pied */
+.pied {
+  background: var(--noir); color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  padding: 18px; font-size: 13px;
+}
+.pied p { margin: 0; opacity: .85; }
+
+@media (max-width: 959px) {
+  .vitrine__auto.sans-photo::before { aspect-ratio: 16 / 5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="topbar__logo" href="#" aria-label="BYD Côte d'Ivoire">
+      <img src="assets/logo-byd-blanc.png" alt="BYD" width="120" height="23">
+    </a>
+    <span class="topbar__pays">Côte d'Ivoire</span>
+  </header>
+
+  <main class="page">
+    <!-- Panneau visuel : le modèle choisi -->
+    <section class="vitrine" aria-live="polite">
+      <p class="vitrine__surtitre">Essai sur rendez-vous</p>
+      <h1 class="vitrine__titre">Réservez votre essai</h1>
+      <figure class="vitrine__auto" id="vitrine-auto">
+        <img id="vitrine-photo" src="assets/atto-2-ev.webp" alt="" width="1200" height="675">
+        <figcaption>
+          <span class="vitrine__nom" id="vitrine-nom">ATTO 2 EV Comfort</span>
+          <span class="badge" id="vitrine-energie">100 % électrique</span>
+        </figcaption>
+      </figure>
+      <p class="vitrine__prix"><span>Prix catalogue</span> <strong id="vitrine-prix">24 900 000 FCFA TTC</strong></p>
+      <p class="vitrine__note">Tarif en vigueur au 01/12/2026.</p>
+    </section>
+
+    <!-- Formulaire -->
+    <section class="carte" id="bloc-formulaire">
+      <form id="form-essai" novalidate>
+        <fieldset class="etape">
+          <legend><span class="etape__num">1</span> Votre modèle</legend>
+          <div class="modeles" id="liste-modeles" role="radiogroup" aria-label="Modèle à essayer"></div>
+          <p class="erreur" id="err-modele" hidden>Choisissez un modèle.</p>
+        </fieldset>
+
+        <fieldset class="etape">
+          <legend><span class="etape__num">2</span> Votre créneau</legend>
+          <div class="ligne">
+            <div class="champ">
+              <label for="date">Date souhaitée</label>
+              <input type="date" id="date" name="date" required>
+              <p class="erreur" id="err-date" hidden>Choisissez une date à partir de demain.</p>
+            </div>
+            <div class="champ">
+              <span class="label" id="lbl-moment">Moment de la journée</span>
+              <div class="segment" role="radiogroup" aria-labelledby="lbl-moment">
+                <label><input type="radio" name="moment" value="Matin" required><span>Matin</span></label>
+                <label><input type="radio" name="moment" value="Après-midi"><span>Après-midi</span></label>
+              </div>
+              <p class="erreur" id="err-moment" hidden>Choisissez le matin ou l'après-midi.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="etape">
+          <legend><span class="etape__num">3</span> Vos coordonnées</legend>
+          <div class="champ">
+            <label for="nom">Prénom et nom</label>
+            <input type="text" id="nom" name="nom" autocomplete="name" required maxlength="80">
+            <p class="erreur" id="err-nom" hidden>Indiquez votre prénom et votre nom.</p>
+          </div>
+          <div class="ligne">
+            <div class="champ">
+              <label for="telephone">Téléphone</label>
+              <div class="tel">
+                <span class="tel__indicatif" aria-hidden="true">+225</span>
+                <input type="tel" id="telephone" name="telephone" inputmode="numeric" autocomplete="tel-national"
+                       placeholder="07 00 00 00 00" required maxlength="14" aria-describedby="aide-tel">
+              </div>
+              <p class="aide" id="aide-tel">10 chiffres, sans l'indicatif.</p>
+              <p class="erreur" id="err-telephone" hidden>Le numéro doit compter 10 chiffres.</p>
+            </div>
+            <div class="champ">
+              <label for="ville">Ville</label>
+              <input type="text" id="ville" name="ville" list="villes" autocomplete="address-level2" required maxlength="60">
+              <datalist id="villes">
+                <option value="Abidjan"><option value="Bingerville"><option value="Grand-Bassam">
+                <option value="Yamoussoukro"><option value="Bouaké"><option value="San-Pédro">
+                <option value="Daloa"><option value="Korhogo"><option value="Man"><option value="Gagnoa">
+              </datalist>
+              <p class="erreur" id="err-ville" hidden>Indiquez votre ville.</p>
+            </div>
+          </div>
+          <div class="champ">
+            <span class="label" id="lbl-profil">Vous êtes</span>
+            <div class="segment" role="radiogroup" aria-labelledby="lbl-profil">
+              <label><input type="radio" name="profil" value="Particulier" required><span>Particulier</span></label>
+              <label><input type="radio" name="profil" value="Entreprise"><span>Entreprise</span></label>
+            </div>
+            <p class="erreur" id="err-profil" hidden>Précisez particulier ou entreprise.</p>
+          </div>
+          <div class="champ" id="champ-entreprise" hidden>
+            <label for="entreprise">Nom de l'entreprise <span class="facultatif">(facultatif)</span></label>
+            <input type="text" id="entreprise" name="entreprise" autocomplete="organization" maxlength="80">
+          </div>
+          <!-- Champ piège anti-robots : invisible pour les personnes -->
+          <div class="piege" aria-hidden="true">
+            <label for="site_web">Ne pas remplir</label>
+            <input type="text" id="site_web" name="site_web" tabindex="-1" autocomplete="off">
+          </div>
+        </fieldset>
+
+        <aside class="rappel" aria-label="À savoir avant l'essai">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+          <p>L'essai a lieu sur le <strong>site BYD Côte d'Ivoire de l'aéroport</strong>. Pensez à venir avec votre <strong>permis de conduire</strong>.</p>
+        </aside>
+
+        <div class="consentement">
+          <label class="case">
+            <input type="checkbox" id="consentement" name="consentement" required>
+            <span id="texte-consentement">J'accepte que BYD Côte d'Ivoire (CFAO Mobility) utilise mes coordonnées pour organiser mon essai et me recontacter à ce sujet.</span>
+          </label>
+          <p class="erreur" id="err-consentement" hidden>Votre accord est nécessaire pour organiser l'essai.</p>
+        </div>
+
+        <button type="submit" class="bouton" id="bouton-envoi">Réserver mon essai</button>
+        <p class="erreur erreur--envoi" id="err-envoi" hidden>L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez.</p>
+      </form>
+    </section>
+
+    <!-- Confirmation -->
+    <section class="carte confirmation" id="bloc-confirmation" hidden tabindex="-1">
+      <div class="confirmation__icone" aria-hidden="true">✓</div>
+      <h2 id="conf-titre">Merci, votre demande d'essai est enregistrée</h2>
+      <dl class="recap">
+        <div><dt>Modèle</dt><dd id="conf-modele"></dd></div>
+        <div><dt>Créneau souhaité</dt><dd id="conf-creneau"></dd></div>
+        <div><dt>Lieu</dt><dd>Site BYD Côte d'Ivoire de l'aéroport</dd></div>
+        <div><dt>À apporter</dt><dd>Votre permis de conduire</dd></div>
+      </dl>
+      <p>Un conseiller BYD Côte d'Ivoire vous contactera au <strong id="conf-tel"></strong> pour confirmer votre créneau.</p>
+      <p class="apercu" id="bandeau-apercu" hidden>Aperçu : cette demande n'a pas été transmise au CRM (relais non branché).</p>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <img src="assets/logo-cfao-blanc.png" alt="CFAO Mobility" width="96" height="33">
+    <p>BYD by CFAO Côte d'Ivoire</p>
+  </footer>
+
+  <script>
+/* BYD Côte d'Ivoire — formulaire de réservation d'essai
+   Les prix viennent de la grille « Tarifs BYD Côte d'Ivoire » du 01/12/2026.
+   Lien direct pour une campagne : index.html?modele=atto-2-ev-comfort&campagne=nom-de-campagne */
+(function () {
+  "use strict";
+
+  var CONFIG = {
+    // Adresse du relais Google qui écrit dans l'onglet Leads du CRM (voir apps-script/Code.gs).
+    endpoint: ""
+  };
+
+  // crm = libellé écrit dans la colonne « Modèle visé » (noms de l'onglet Véhicules de démo)
+  var MODELES = [
+    { id: "atto-2-ev-comfort", nom: "ATTO 2 EV Comfort",  crm: "ATTO 2 EV Comfort", energie: "100 % électrique",           prix: 24900000, photo: "assets/atto-2-ev.webp" },
+    { id: "atto-2-ev-luxury",  nom: "ATTO 2 EV Luxury",   crm: "ATTO 2 EV Luxury",  energie: "100 % électrique",           prix: 26500000, photo: "assets/atto-2-ev.webp" },
+    { id: "atto-2-dmi",        nom: "ATTO 2 DM-i",        crm: "ATTO 2 DM-i",       energie: "Super hybride rechargeable", prix: 23900000, photo: "assets/atto-2-dmi.webp" },
+    { id: "song-dmi",          nom: "SONG DM-i",          crm: "SONG PLUS DM-i",    energie: "Super hybride rechargeable", prix: 28000000, photo: "" },
+    { id: "song-ev",           nom: "SONG EV",            crm: "SONG PLUS EV",      energie: "100 % électrique",           prix: 32000000, photo: "" },
+    { id: "ti7",               nom: "Ti7 Flagship 5 places", crm: "Ti7 5 places",   energie: "Super hybride rechargeable", prix: 42000000, photo: "assets/ti7.webp" },
+    { id: "atto-8",            nom: "ATTO 8",             crm: "ATTO 8",            energie: "Super hybride rechargeable", prix: 46000000, photo: "assets/atto-8.webp" },
+    { id: "shark-6",           nom: "SHARK 6 DMo Pick-up Premium", crm: "SHARK 6",  energie: "Super hybride rechargeable", prix: 45000000, photo: "" }
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $("form-essai");
+  var params = new URLSearchParams(window.location.search);
+
+  function formatPrix(n) {
+    return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "\u202F") + " FCFA TTC";
+  }
+
+  // 1. Liste des modèles
+  var liste = $("liste-modeles");
+  MODELES.forEach(function (m) {
+    var label = document.createElement("label");
+    label.className = "modele";
+    label.innerHTML =
+      '<input type="radio" name="modele" value="' + m.id + '">' +
+      "<span>" + m.nom + "<small>" + m.energie + "</small></span>";
+    liste.appendChild(label);
+  });
+
+  function trouver(id) {
+    for (var i = 0; i < MODELES.length; i++) if (MODELES[i].id === id) return MODELES[i];
+    return null;
+  }
+
+  var fig = $("vitrine-auto");
+  function afficherModele(m) {
+    if (!m) return;
+    fig.classList.add("change");
+    window.setTimeout(function () {
+      $("vitrine-nom").textContent = m.nom;
+      $("vitrine-energie").textContent = m.energie;
+      $("vitrine-prix").textContent = formatPrix(m.prix);
+      fig.setAttribute("data-nom", m.nom);
+      if (m.photo) {
+        fig.classList.remove("sans-photo");
+        $("vitrine-photo").src = m.photo;
+        $("vitrine-photo").alt = "BYD " + m.nom;
+      } else {
+        fig.classList.add("sans-photo");
+        $("vitrine-photo").alt = "";
+      }
+      fig.classList.remove("change");
+    }, 180);
+  }
+
+  liste.addEventListener("change", function (e) {
+    if (e.target.name === "modele") { afficherModele(trouver(e.target.value)); cacher("err-modele"); }
+  });
+
+  // Modèle prérempli depuis la fiche ou le lien de campagne
+  var depart = trouver(params.get("modele")) || MODELES[0];
+  var radio = form.querySelector('input[name="modele"][value="' + depart.id + '"]');
+  if (radio) radio.checked = true;
+  afficherModele(depart);
+
+  // 2. Dates possibles : à partir de demain
+  function iso(d) {
+    var m = d.getMonth() + 1, j = d.getDate();
+    return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (j < 10 ? "0" : "") + j;
+  }
+  var demain = new Date(); demain.setDate(demain.getDate() + 1);
+  $("date").min = iso(demain);
+
+  // 3. Entreprise : champ du nom de la société
+  form.addEventListener("change", function (e) {
+    if (e.target.name === "profil") {
+      $("champ-entreprise").hidden = e.target.value !== "Entreprise";
+      cacher("err-profil");
+    }
+    if (e.target.name === "moment") cacher("err-moment");
+    if (e.target.id === "consentement" && e.target.checked) cacher("err-consentement");
+  });
+
+  // Téléphone : chiffres seulement, groupés par deux
+  $("telephone").addEventListener("input", function (e) {
+    var c = e.target.value.replace(/\D/g, "").slice(0, 10);
+    e.target.value = c.replace(/(\d{2})(?=\d)/g, "$1 ");
+  });
+
+  function montrer(id) { $(id).hidden = false; }
+  function cacher(id) { $(id).hidden = true; }
+  function marquer(input, ok) { input.setAttribute("aria-invalid", ok ? "false" : "true"); }
+
+  function valeurRadio(nom) {
+    var r = form.querySelector('input[name="' + nom + '"]:checked');
+    return r ? r.value : "";
+  }
+
+  function valider() {
+    var premier = null, ok = true;
+    function echec(errId, el) { montrer(errId); ok = false; if (!premier) premier = el; }
+
+    if (!valeurRadio("modele")) echec("err-modele", liste); else cacher("err-modele");
+
+    var date = $("date");
+    if (!date.value || date.value < date.min) { echec("err-date", date); marquer(date, false); }
+    else { cacher("err-date"); marquer(date, true); }
+
+    if (!valeurRadio("moment")) echec("err-moment", form.querySelector('input[name="moment"]'));
+    else cacher("err-moment");
+
+    var nom = $("nom");
+    if (nom.value.trim().length < 3) { echec("err-nom", nom); marquer(nom, false); }
+    else { cacher("err-nom"); marquer(nom, true); }
+
+    var tel = $("telephone");
+    if (tel.value.replace(/\D/g, "").length !== 10) { echec("err-telephone", tel); marquer(tel, false); }
+    else { cacher("err-telephone"); marquer(tel, true); }
+
+    var ville = $("ville");
+    if (ville.value.trim().length < 2) { echec("err-ville", ville); marquer(ville, false); }
+    else { cacher("err-ville"); marquer(ville, true); }
+
+    if (!valeurRadio("profil")) echec("err-profil", form.querySelector('input[name="profil"]'));
+    else cacher("err-profil");
+
+    if (!$("consentement").checked) echec("err-consentement", $("consentement"));
+    else cacher("err-consentement");
+
+    if (premier) premier.focus();
+    return ok;
+  }
+
+  function dateLisible(v) {
+    var p = v.split("-");
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    cacher("err-envoi");
+    if ($("site_web").value) return; // robot
+    if (!valider()) return;
+
+    var m = trouver(valeurRadio("modele"));
+    var chiffres = $("telephone").value.replace(/\D/g, "");
+    var donnees = {
+      modele: m.crm,
+      nom: $("nom").value.trim(),
+      telephone: "+225 " + chiffres.replace(/(\d{2})(?=\d)/g, "$1 "),
+      ville: $("ville").value.trim(),
+      profil: valeurRadio("profil"),
+      entreprise: valeurRadio("profil") === "Entreprise" ? $("entreprise").value.trim() : "",
+      date: $("date").value,
+      moment: valeurRadio("moment"),
+      consentement: "Oui — " + $("texte-consentement").textContent.trim(),
+      campagne: params.get("campagne") || params.get("utm_campaign") || "",
+      canal: params.get("utm_source") || "",
+      site_web: ""
+    };
+
+    var bouton = $("bouton-envoi");
+    bouton.disabled = true;
+    bouton.textContent = "Envoi en cours…";
+
+    var envoi = CONFIG.endpoint
+      ? fetch(CONFIG.endpoint, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(donnees)
+        })
+      : Promise.resolve("apercu");
+
+    envoi.then(function (r) {
+      $("conf-titre").textContent = "Merci " + donnees.nom.split(" ")[0] + ", votre demande d'essai est enregistrée";
+      $("conf-modele").textContent = "BYD " + m.nom;
+      $("conf-creneau").textContent = dateLisible(donnees.date) + ", " + donnees.moment.toLowerCase();
+      $("conf-tel").textContent = donnees.telephone;
+      $("bandeau-apercu").hidden = r !== "apercu";
+      $("bloc-formulaire").hidden = true;
+      var conf = $("bloc-confirmation");
+      conf.hidden = false;
+      conf.focus();
+      conf.scrollIntoView({ behavior: "smooth", block: "start" });
+    }).catch(function () {
+      montrer("err-envoi");
+      bouton.disabled = false;
+      bouton.textContent = "Réserver mon essai";
+    });
+  });
+})();
+
+</script>
+</body>
+</html>
