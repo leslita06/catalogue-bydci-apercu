@@ -269,6 +269,18 @@ input.valide{border-color:#B8DCC8}
 .scene__inner img.zoom{transform:scale(2);cursor:zoom-out}
 @media(max-width:480px){.atouts{grid-template-columns:1fr 1fr 1fr;gap:8px}.atouts li{padding:10px}.atouts strong{font-size:14px}}
 
+/* Sélecteur de coloris (v2.2) */
+.coloris{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;padding:10px 14px;border-radius:14px;background:var(--verre);border:1px solid var(--verre-b)}
+.coloris[hidden]{display:none}
+.coloris__titre{font-size:12px;color:var(--gris-2);font-weight:600}
+.coloris__titre b{display:block;font-size:14px;color:#fff;font-weight:700}
+.coloris__pastilles{display:flex;gap:10px}
+.pastille{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:var(--c);cursor:pointer;box-shadow:inset 0 -6px 10px rgba(0,0,0,.25),inset 0 4px 8px rgba(255,255,255,.35);transition:transform .15s,border-color .15s}
+.pastille:hover{transform:scale(1.1)}
+.pastille.on{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,117,31,.35),inset 0 -6px 10px rgba(0,0,0,.25)}
+.scene.mode-col{background:#fff}
+.scene.mode-col .scene__inner img{object-fit:contain}
+
 </style>
 </head>
 <body>
@@ -320,7 +332,7 @@ input.valide{border-color:#B8DCC8}
       <div class="filtres" aria-label="Filtrer par énergie">
         <button type="button" class="filtre actif" data-filtre="tous">Toute la gamme</button>
         <button type="button" class="filtre" data-filtre="ev"><svg class="ic"><use href="#i-bolt"/></svg>100 % électrique</button>
-        <button type="button" class="filtre" data-filtre="dm"><svg class="ic"><use href="#i-leaf"/></svg>Super hybride</button>
+        <button type="button" class="filtre" data-filtre="dm"><svg class="ic"><use href="#i-leaf"/></svg>Super hybride rechargeable</button>
       </div>
       <div class="carrousel" id="carrousel" role="radiogroup" aria-label="Modèle"></div>
 
@@ -339,6 +351,10 @@ input.valide{border-color:#B8DCC8}
           <div class="scene__points" id="scene-points"></div>
         </div>
         <div class="vignettes" id="vignettes"></div>
+        <div class="coloris" id="coloris">
+          <span class="coloris__titre">Coloris <b id="coloris-nom">Choisissez une teinte</b></span>
+          <div class="coloris__pastilles" id="coloris-pastilles"></div>
+        </div>
       </div>
 
       <div class="fiche">
@@ -507,10 +523,10 @@ input.valide{border-color:#B8DCC8}
     itineraire: "https://www.google.com/maps/dir/?api=1&destination=BYD%20CI%2C%20Route%20de%20l%27A%C3%A9roport%2C%20Abidjan", // itinéraire Google Maps vers la fiche « BYD CI », Route de l'Aéroport
     carte: "https://share.google/qS37ZKXNV0CaqaVEm",      // fiche Google de BYD CI (Drive › Liens utiles)
     lieu: "BYD CI, Route de l'Aéroport, Abidjan",
-    // ⚠ À CONFIRMER par BYD CI : jours et heures d'essai (aucun document ne les fixe)
-    heuresMatin: ["09:00", "10:00", "11:00"],
-    heuresAprem: ["14:00", "15:00", "16:00", "17:00"],
-    joursFermes: [0],      // 0 = dimanche
+    // Jours et heures d'essai confirmés par M. Tertrin (08/12/2026) : du lundi au vendredi, 7 h 30 – 17 h
+    heuresMatin: ["07:30", "08:30", "09:30", "10:30", "11:30"],
+    heuresAprem: ["13:00", "14:00", "15:00", "16:00"],
+    joursFermes: [0, 6],   // samedi et dimanche fermés
     horizonJours: 21,
     dureeEssaiMin: 60
   };
@@ -518,10 +534,7 @@ input.valide{border-color:#B8DCC8}
   var MODELES = [
     { id: "atto-2-ev-comfort", photos: "atto-2-ev", nom: "ATTO 2 EV Comfort", crm: "ATTO 2 EV Comfort", type: "ev", prix: 24900000,
       accroche: "Le SUV urbain 100 % électrique, taillé pour Abidjan.",
-      atouts: [["i-bolt", "Blade Battery", "technologie de batterie BYD"], ["i-screen", "12,8''", "écran central"], ["i-cam", "360°", "caméra panoramique"]] },
-    { id: "atto-2-ev-luxury", photos: "atto-2-ev", nom: "ATTO 2 EV Luxury", crm: "ATTO 2 EV Luxury", type: "ev", prix: 26500000,
-      accroche: "Tout le confort, zéro essence, zéro vidange moteur.",
-      atouts: [["i-bolt", "Blade Battery", "technologie de batterie BYD"], ["i-screen", "12,8''", "écran central"], ["i-cam", "360°", "caméra panoramique"]] },
+      atouts: [["i-route", "350 km", "d'autonomie (CLTC, cycle mixte)"], ["i-bolt", "Blade Battery", "technologie de batterie BYD"], ["i-screen", "12,8''", "écran central"]] },
     { id: "atto-2-dmi", photos: "atto-2-dmi", nom: "ATTO 2 DM-i", crm: "ATTO 2 DM-i", type: "dm", prix: 23900000,
       accroche: "Électrique en ville, libre sur la route.",
       atouts: [["i-route", "950 km", "d'autonomie combinée (WLTP)"], ["i-fuel", "4,8 L", "aux 100 km"], ["i-gauge", "7,5 s", "de 0 à 100 km/h"]] },
@@ -541,7 +554,8 @@ input.valide{border-color:#B8DCC8}
       accroche: "Le pick-up super hybride qui ne recule devant rien.",
       atouts: [["i-gauge", "5,7 s", "de 0 à 100 km/h"], ["i-route", "650 km", "d'autonomie combinée"], ["i-4x4", "4X4", "transmission intégrale"]] }
   ];
-  var SPECS = {"atto-2-ev": {"Autonomie et recharge": [["i-plug", "41 min", "de 30 à 80 % (borne rapide 60 kW)"], ["i-plug", "4 h 16", "de 20 à 80 % (prise 7 kW)"], ["i-bolt", "45,12 kWh", "Blade Battery"]], "Performances": [["i-gauge", "7,9 s", "de 0 à 100 km/h"], ["i-spark", "176 cv", "de puissance"], ["i-route", "4,31 m", "de long"]], "Sécurité et confort": [["i-shield", "6 airbags", "+ ABS"], ["i-cam", "Caméra 360°", "manœuvres faciles"], ["i-screen", "12,8''", "écran, commande vocale"]]}, "atto-2-dmi": {"Autonomie et recharge": [["i-route", "950 km", "d'autonomie combinée (WLTP)"], ["i-bolt", "40 km", "en 100 % électrique"], ["i-plug", "1 h 30", "recharge complète (7 kW)"]], "Performances": [["i-gauge", "7,5 s", "de 0 à 100 km/h"], ["i-spark", "197 cv", "de puissance"], ["i-fuel", "4,8 L", "aux 100 km"]], "Sécurité et confort": [["i-shield", "6 airbags", "+ ABS"], ["i-cam", "Caméra 360°", "et stationnement automatique"], ["i-screen", "12,8''", "écran, commande vocale"]]}, "song-dmi": {"Autonomie et recharge": [["i-route", "1 080 km", "d'autonomie totale (WLTP)"], ["i-bolt", "80 km", "en 100 % électrique"], ["i-plug", "50 min", "de 30 à 80 % (18 kW)"]], "Performances": [["i-gauge", "8,9 s", "de 0 à 100 km/h"], ["i-spark", "217 cv", "de puissance"], ["i-fuel", "5 L", "aux 100 km"]], "Sécurité et confort": [["i-shield", "6 airbags", "AEB, radars avant et arrière"], ["i-cam", "Caméra 360°", "hayon électrique"], ["i-screen", "12,3''", "écran rotatif, clim 3 zones"]]}, "song-ev": {"Autonomie et recharge": [["i-route", "420 km", "d'autonomie (WLTP mixte)"], ["i-plug", "27 min", "de 30 à 80 % (118 kW)"], ["i-bolt", "71,8 kWh", "Blade Battery"]], "Performances": [["i-gauge", "9,3 s", "de 0 à 100 km/h"], ["i-spark", "217 cv", "de puissance"], ["i-route", "175 km/h", "vitesse maximale"]], "Sécurité et confort": [["i-shield", "7 airbags", "+ freinage d'urgence AEB"], ["i-cam", "Caméra 360°", "toit panoramique ouvrant"], ["i-screen", "12,8''", "écran rotatif, CarPlay, Android Auto"]]}, "ti7": {"Autonomie et recharge": [["i-route", "710 km", "d'autonomie combinée (WLTP)"], ["i-bolt", "80 km", "en 100 % électrique"], ["i-plug", "11 min", "de 30 à 80 % (73 kW)"]], "Performances": [["i-gauge", "5,7 s", "de 0 à 100 km/h"], ["i-spark", "489,5 cv", "de puissance"], ["i-4x4", "4X4", "transmission intégrale"]], "Sécurité et confort": [["i-shield", "7 airbags", "alerte de collision avant"], ["i-screen", "15,6''", "écran central, 14 haut-parleurs"], ["i-plug", "50 W", "chargeur sans fil, clé NFC"]]}, "atto-8": {"Autonomie et recharge": [["i-bolt", "19 kWh", "Blade Battery"]], "Performances": [["i-gauge", "200 kW", "moteur électrique"]], "Sécurité et confort": [["i-box", "1 960 L", "de coffre au maximum"]]}, "shark-6": {"Autonomie et recharge": [["i-route", "650 km", "d'autonomie combinée (WLTP)"], ["i-bolt", "60 km", "en 100 % électrique"], ["i-plug", "25 min", "de 30 à 80 % (40 kW)"]], "Performances": [["i-gauge", "5,7 s", "de 0 à 100 km/h"], ["i-spark", "436 cv", "de puissance"], ["i-4x4", "4X4", "transmission intégrale"]], "Sécurité et confort": [["i-shield", "7 airbags", "AEB, 6 radars de stationnement"], ["i-screen", "12,8''", "écran central + 10,25'' conducteur"], ["i-seat", "Cuir végétal", "clim bizone, 8 haut-parleurs"]]}};
+  var SPECS = {"atto-2-ev": {"Autonomie et recharge": [["i-route", "350 km", "CLTC mixte, 400 km en ville"], ["i-plug", "41 min", "de 30 à 80 % (borne rapide 60 kW)"], ["i-bolt", "45,12 kWh", "Blade Battery"]], "Performances": [["i-gauge", "7,9 s", "de 0 à 100 km/h"], ["i-spark", "176 cv", "de puissance"], ["i-route", "4,31 m", "de long"]], "Sécurité et confort": [["i-shield", "6 airbags", "+ ABS"], ["i-cam", "Caméra 360°", "manœuvres faciles"], ["i-screen", "12,8''", "écran, commande vocale"]]}, "atto-2-dmi": {"Autonomie et recharge": [["i-route", "950 km", "d'autonomie combinée (WLTP)"], ["i-bolt", "40 km", "en 100 % électrique"], ["i-plug", "1 h 30", "recharge complète (7 kW)"]], "Performances": [["i-gauge", "7,5 s", "de 0 à 100 km/h"], ["i-spark", "197 cv", "de puissance"], ["i-fuel", "4,8 L", "aux 100 km"]], "Sécurité et confort": [["i-shield", "6 airbags", "+ ABS"], ["i-cam", "Caméra 360°", "et stationnement automatique"], ["i-screen", "12,8''", "écran, commande vocale"]]}, "song-dmi": {"Autonomie et recharge": [["i-route", "1 080 km", "d'autonomie totale (WLTP)"], ["i-bolt", "80 km", "en 100 % électrique"], ["i-plug", "50 min", "de 30 à 80 % (18 kW)"]], "Performances": [["i-gauge", "8,9 s", "de 0 à 100 km/h"], ["i-spark", "217 cv", "de puissance"], ["i-fuel", "5 L", "aux 100 km"]], "Sécurité et confort": [["i-shield", "6 airbags", "AEB, radars avant et arrière"], ["i-cam", "Caméra 360°", "hayon électrique"], ["i-screen", "12,3''", "écran rotatif, clim 3 zones"]]}, "song-ev": {"Autonomie et recharge": [["i-route", "420 km", "d'autonomie (WLTP mixte)"], ["i-plug", "27 min", "de 30 à 80 % (118 kW)"], ["i-bolt", "71,8 kWh", "Blade Battery"]], "Performances": [["i-gauge", "9,3 s", "de 0 à 100 km/h"], ["i-spark", "217 cv", "de puissance"], ["i-route", "175 km/h", "vitesse maximale"]], "Sécurité et confort": [["i-shield", "7 airbags", "+ freinage d'urgence AEB"], ["i-cam", "Caméra 360°", "toit panoramique ouvrant"], ["i-screen", "12,8''", "écran rotatif, CarPlay, Android Auto"]]}, "ti7": {"Autonomie et recharge": [["i-route", "710 km", "d'autonomie combinée (WLTP)"], ["i-bolt", "80 km", "en 100 % électrique"], ["i-plug", "11 min", "de 30 à 80 % (73 kW)"]], "Performances": [["i-gauge", "5,7 s", "de 0 à 100 km/h"], ["i-spark", "489,5 cv", "de puissance"], ["i-4x4", "4X4", "transmission intégrale"]], "Sécurité et confort": [["i-shield", "7 airbags", "alerte de collision avant"], ["i-screen", "15,6''", "écran central, 14 haut-parleurs"], ["i-plug", "50 W", "chargeur sans fil, clé NFC"]]}, "atto-8": {"Autonomie et recharge": [["i-bolt", "19 kWh", "Blade Battery"]], "Performances": [["i-gauge", "200 kW", "moteur électrique"]], "Sécurité et confort": [["i-box", "1 960 L", "de coffre au maximum"]]}, "shark-6": {"Autonomie et recharge": [["i-route", "650 km", "d'autonomie combinée (WLTP)"], ["i-bolt", "60 km", "en 100 % électrique"], ["i-plug", "25 min", "de 30 à 80 % (40 kW)"]], "Performances": [["i-gauge", "5,7 s", "de 0 à 100 km/h"], ["i-spark", "436 cv", "de puissance"], ["i-4x4", "4X4", "transmission intégrale"]], "Sécurité et confort": [["i-shield", "7 airbags", "AEB, 6 radars de stationnement"], ["i-screen", "12,8''", "écran central + 10,25'' conducteur"], ["i-seat", "Cuir végétal", "clim bizone, 8 haut-parleurs"]]}};
+  var COLORIS = {"shark-6": [["Beige", "#CFC6AE"], ["Blanc", "#F0F1F3"], ["Noir", "#1E2125"], ["Bleu", "#4A6E95"]], "ti7": [["Vert", "#8FA39A"], ["Argent", "#BFC5CB"], ["Gris", "#6E737A"], ["Noir", "#2A2D31"]], "atto-2-dmi": [["Bleu profond", "#1F5F86"], ["Gris", "#4A4D52"], ["Blanc", "#F0F1F3"], ["Noir", "#1E2125"]], "atto-2-ev": [["Vert", "#D9DCC6"], ["Gris", "#8A8D93"], ["Blanc", "#F0F1F3"], ["Noir", "#1E2125"]], "song-dmi": [["Gris", "#6F7073"], ["Gris fumé", "#A79E8E"], ["Blanc", "#F0F1F3"], ["Noir", "#1E2125"]], "song-ev": [["Gris", "#6F7073"], ["Gris fumé", "#A79E8E"], ["Blanc", "#F0F1F3"], ["Noir", "#1E2125"]], "atto-8": [["Gris", "#5D6268"], ["Cyan", "#5E8C8C"], ["Blanc", "#F0F1F3"], ["Noir", "#1E2125"]]}; // teintes indicatives, photos : Drive › Coloris gamme BYD 0826
   var NB = { // nombre de photos par modèle et par vue
     "atto-2-ev": { v360: 5, gal: 7, int: 3 }, "atto-2-dmi": { v360: 8, gal: 6, int: 3 }, "song-dmi": { v360: 0, gal: 6, int: 3 },
     "song-ev": { v360: 4, gal: 4, int: 3 }, "ti7": { v360: 5, gal: 8, int: 3 }, "atto-8": { v360: 6, gal: 6, int: 3 }, "shark-6": { v360: 4, gal: 1, int: 3 }
@@ -604,6 +618,11 @@ input.valide{border-color:#B8DCC8}
     }
     $("tech-onglets").onclick = function (e) { var b = e.target.closest("button"); if (b) techMontre(b.dataset.k); };
     techMontre(ong[0]);
+    NB[m.photos].col = (COLORIS[m.photos] || []).length;
+    $("coloris-pastilles").innerHTML = (COLORIS[m.photos] || []).map(function (c, j) {
+      return '<button type="button" class="pastille" data-j="' + j + '" style="--c:' + c[1] + '" aria-label="Coloris ' + esc(c[0]) + '" title="' + esc(c[0]) + '"></button>';
+    }).join("");
+    $("coloris").hidden = !NB[m.photos].col;
     $("resume-nom").textContent = "BYD " + m.nom;
     $("resume-img").src = photo(m, NB[m.photos].v360 ? "v360" : "gal", 0, true);
     var a360 = NB[m.photos].v360 > 1;
@@ -619,8 +638,13 @@ input.valide{border-color:#B8DCC8}
   document.querySelectorAll(".onglet").forEach(function (o) {
     o.addEventListener("click", function () { if (!o.disabled) montrerVue(o.dataset.vue, 0); });
   });
+  $("coloris-pastilles").addEventListener("click", function (e) {
+    var b = e.target.closest(".pastille"); if (!b) return;
+    arreterAuto(); montrerVue("col", +b.dataset.j);
+  });
   function montrerVue(vue, i) {
     etat.vue = vue;
+    scene.classList.toggle("mode-col", vue === "col");
     document.querySelectorAll(".onglet").forEach(function (o) { o.classList.toggle("actif", o.dataset.vue === vue); });
     scene.classList.toggle("mode-360", vue === "v360");
     $("scene-aide").style.opacity = vue === "v360" ? 1 : 0;
@@ -643,6 +667,10 @@ input.valide{border-color:#B8DCC8}
     sceneImg.alt = "BYD " + etat.modele.nom + (etat.vue === "int" ? ", intérieur" : "");
     $("vignettes").querySelectorAll("button").forEach(function (b, k) { b.classList.toggle("on", k === etat.index); });
     $("scene-points").querySelectorAll("i").forEach(function (p, k) { p.classList.toggle("on", k === etat.index); });
+    var cols = COLORIS[etat.modele.photos] || [];
+    $("coloris-pastilles").querySelectorAll(".pastille").forEach(function (b, k) { b.classList.toggle("on", etat.vue === "col" && k === etat.index); });
+    $("coloris-nom").textContent = etat.vue === "col" && cols[etat.index] ? cols[etat.index][0] : "Choisissez une teinte";
+    if (etat.vue === "col" && cols[etat.index]) sceneImg.alt = "BYD " + etat.modele.nom + ", coloris " + cols[etat.index][0];
   }
   $("prec").addEventListener("click", function () { afficher(etat.index - 1); });
   $("suiv").addEventListener("click", function () { afficher(etat.index + 1); });
