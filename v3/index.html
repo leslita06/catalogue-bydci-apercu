@@ -397,6 +397,7 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
 .action{border-radius:0}
 .pied{background:var(--noir)}
 
+.btn-essai{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;padding:15px 20px;border-radius:999px;background:#D70C19;color:#fff !important;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 6px 18px rgba(215,12,25,.28)}.btn-essai:hover{background:#b80a15}.btn-essai .ic{width:18px;height:18px;fill:none;stroke:currentColor}
 </style>
 </head>
 <body>
@@ -493,6 +494,7 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
           <span><svg class="ic"><use href="#i-tag"/></svg>Prix catalogue</span>
           <strong id="fiche-prix"></strong>
           <small>TTC · tarif en vigueur au 01/12/2026</small>
+          <a class="btn-essai" id="fiche-essai" href="?modele=#bloc-formulaire"><svg class="ic"><use href="#i-cal"/></svg>Réserver un essai</a>
         </div>
       </div>
 
@@ -694,6 +696,7 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
   var $ = function (id) { return document.getElementById(id); };
   var form = $("form-essai");
   var params = new URLSearchParams(location.search);
+  document.addEventListener("click", function (ev) { var a = ev.target.closest && ev.target.closest("#fiche-essai"); if (!a) return; ev.preventDefault(); var f = document.getElementById("bloc-formulaire"); if (f) f.scrollIntoView({ behavior: "smooth", block: "start" }); });
   var etat = { modele: null, vue: "v360", index: 0, jour: null, heure: null };
   var JOURS = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."];
   var MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
@@ -744,6 +747,8 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
     $("fiche-energie").innerHTML = m.type === "ev" ? svg("i-bolt") + "100 % électrique" : svg("i-leaf") + "Super hybride rechargeable";
     $("fiche-atouts").innerHTML = m.atouts.map(function (a) { return "<li>" + svg(a[0]) + "<strong>" + esc(a[1]) + "</strong><span>" + esc(a[2]) + "</span></li>"; }).join("");
     $("fiche-prix").textContent = prix(m.prix);
+    var lienEssai = "?modele=" + encodeURIComponent(m.id) + "#bloc-formulaire"; $("fiche-essai").href = lienEssai;
+    try { var u = new URL(location.href); u.searchParams.set("modele", m.id); history.replaceState(null, "", u.pathname + u.search + u.hash); } catch (e) {}
     var sp = SPECS[m.photos] || {}, ong = Object.keys(sp);
     $("tech-onglets").innerHTML = ong.map(function (k, i) { return '<button type="button" class="tech__onglet' + (i ? "" : " actif") + '" data-k="' + esc(k) + '">' + esc(k) + "</button>"; }).join("");
     function techMontre(k) {
