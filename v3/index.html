@@ -1032,7 +1032,7 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
     d.permis = "Oui (client ou chauffeur)";
     var GF = {"url": "https://docs.google.com/forms/d/e/1FAIpQLScWcDjt7fsE0ARuKy2e0y9_0_i3KrGv8hTmm3Vf0kxiBCyyyQ/formResponse", "champs": {"modele": "entry.1414485061", "nom": "entry.855996402", "telephone": "entry.1106011632", "ville": "entry.999334984", "email": "entry.102714504", "profil": "entry.1685395907", "entreprise": "entry.532466048", "date": "entry.1317304339", "heure": "entry.1583477088", "permis": "entry.943014045", "consentement": "entry.62489712", "campagne": "entry.541775924", "canal": "entry.2016798719"}};
     var fd = new URLSearchParams(); Object.keys(GF.champs).forEach(function (k) { if (d[k]) fd.append(GF.champs[k], d[k]); });
-    var envoi = GF.url
+    var envoi = (GF.url && !CONFIG.endpoint)
       ? new Promise(function (ok) {
           var nomf = "gf" + Date.now(), ifr = document.createElement("iframe"), f = document.createElement("form");
           ifr.name = nomf; ifr.style.display = "none"; f.action = GF.url; f.method = "POST"; f.target = nomf; f.style.display = "none";
