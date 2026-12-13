@@ -329,7 +329,7 @@ input.valide{border-color:#B8DCC8}
    Angles vifs, typographie large, mise en page magazine : véhicule plein cadre à gauche, réservation fixe à droite. */
 :root{--orange:#D70C19;--accent:#D70C19;--accent-2:#A80913;--accent-pale:#FDECEE;
   --ardoise:#1A1C1F;--ardoise-2:#26292D;--noir:#111214;--gris:#686D71;--gris-2:#8E9397;--trait:#E3E4E6;--fond:#FFFFFF;
-  --r:4px;--r-s:2px;--verre:#F3F3F4;--verre-b:#E3E4E6}
+  --r:18px;--r-s:12px;--verre:#F3F3F4;--verre-b:#E3E4E6}
 body{background:#fff;color:var(--noir);letter-spacing:-.005em}
 .topbar{background:#fff;border-bottom:1px solid var(--trait)}
 .lien-pill{color:var(--noir);background:#fff;border:1px solid var(--noir);border-radius:2px;text-transform:uppercase;font-size:12px;letter-spacing:.08em}
@@ -397,7 +397,21 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
 .action{border-radius:0}
 .pied{background:var(--noir)}
 
-.btn-essai{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;padding:15px 20px;border-radius:999px;background:#D70C19;color:#fff !important;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 6px 18px rgba(215,12,25,.28)}.btn-essai:hover{background:#b80a15}.btn-essai .ic{width:18px;height:18px;fill:none;stroke:currentColor}
+/* ===== v3.1 : formes arrondies (retour Y. Tertrin 10/12) ===== */
+.lien-pill,.filtre,.badge{border-radius:999px !important}
+.mod__carte,.carte,.tech,.resume-modele,.horaires,.lieu,.permis,.coloris{border-radius:18px !important}
+.mod__carte img,.scene,.vignettes button,.vignettes img{border-radius:14px !important}
+.scene__nav,.scene__plein,.permis__icone,.lieu__icone,.etape__num{border-radius:50% !important}
+.scene__aide,.tech__onglet,.jour span,.heure span,.segment span{border-radius:999px !important}
+.atouts li{border-radius:0 14px 14px 0 !important}
+input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{border-radius:12px !important}
+.bouton,.bouton-sec,.action{border-radius:999px !important}
+.progression{border-radius:999px !important}.progression__barre{border-radius:999px}
+.vitrine{border-radius:0 0 28px 0}
+.onglet.actif{box-shadow:none;background:var(--noir);color:#fff;border-radius:999px;padding:8px 14px}
+.onglet{padding:8px 14px;border-radius:999px}
+.studio__onglets{border-bottom:0;gap:6px}
+
 </style>
 </head>
 <body>
@@ -443,7 +457,7 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
   </svg>
 
   <header class="topbar">
-    <a class="topbar__logo" href="#" aria-label="BYD Côte d'Ivoire"><img src="../assets/logo-byd-gris.png" alt="BYD" width="104" height="20"></a>
+    <a class="topbar__logo" href="#" aria-label="BYD Côte d'Ivoire"><img src="assets/logo-byd-blanc.png" alt="BYD" width="104" height="20"></a>
     <a class="lien-pill" id="lien-itineraire-haut" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg><span>Nous trouver</span></a>
   </header>
 
@@ -494,7 +508,6 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
           <span><svg class="ic"><use href="#i-tag"/></svg>Prix catalogue</span>
           <strong id="fiche-prix"></strong>
           <small>TTC · tarif en vigueur au 01/12/2026</small>
-          <a class="btn-essai" id="fiche-essai" href="?modele=#bloc-formulaire"><svg class="ic"><use href="#i-cal"/></svg>Réserver un essai</a>
         </div>
       </div>
 
@@ -573,10 +586,10 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
 
         <div class="permis">
           <div class="permis__icone"><svg class="ic"><use href="#i-id"/></svg></div>
-          <div><strong>Permis de conduire obligatoire</strong><span>Présentez votre permis de conduire valide à l'accueil le jour de l'essai : sans permis, l'essai ne peut pas avoir lieu.</span></div>
+          <div><strong>Permis de conduire obligatoire</strong><span>Le conducteur présente son permis valide à l'accueil : vous, ou votre chauffeur si vous n'avez pas le permis. Vous pouvez venir accompagné.</span></div>
         </div>
-        <label class="case case--permis"><input type="checkbox" id="permis" name="permis"><span>Je viendrai avec mon permis de conduire valide.</span></label>
-        <p class="erreur" id="err-permis" hidden>Le permis de conduire est indispensable pour faire l'essai.</p>
+        <label class="case case--permis"><input type="checkbox" id="permis" name="permis"><span>Le conducteur (moi ou mon chauffeur) aura un permis de conduire valide.</span></label>
+        <p class="erreur" id="err-permis" hidden>Un permis de conduire valide (le vôtre ou celui de votre chauffeur) est indispensable.</p>
 
         <div class="lieu">
           <div class="lieu__icone"><svg class="ic"><use href="#i-pin"/></svg></div>
@@ -615,7 +628,7 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
           <div><dt><svg class="ic"><use href="#i-spark"/></svg>Modèle</dt><dd id="conf-modele"></dd></div>
           <div><dt><svg class="ic"><use href="#i-cal"/></svg>Créneau souhaité</dt><dd id="conf-creneau"></dd></div>
           <div><dt><svg class="ic"><use href="#i-pin"/></svg>Lieu</dt><dd>BYD CI, Route de l'Aéroport, Abidjan</dd></div>
-          <div><dt><svg class="ic"><use href="#i-id"/></svg>À apporter</dt><dd>Votre permis de conduire</dd></div>
+          <div><dt><svg class="ic"><use href="#i-id"/></svg>À apporter</dt><dd>Le permis du conducteur (vous ou votre chauffeur)</dd></div>
         </dl>
       </div>
       <p class="actions__titre">Gardez votre rendez-vous sous la main</p>
@@ -638,7 +651,7 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
   </div>
 
   <footer class="pied">
-    <img src="../assets/logo-cfao-blanc.png" alt="CFAO Mobility" width="80" height="28">
+    <img src="assets/logo-cfao-blanc.png" alt="CFAO Mobility" width="80" height="28">
     <p>BYD by CFAO Côte d'Ivoire</p>
   </footer>
   <script>
@@ -696,7 +709,6 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
   var $ = function (id) { return document.getElementById(id); };
   var form = $("form-essai");
   var params = new URLSearchParams(location.search);
-  document.addEventListener("click", function (ev) { var a = ev.target.closest && ev.target.closest("#fiche-essai"); if (!a) return; ev.preventDefault(); var f = document.getElementById("bloc-formulaire"); if (f) f.scrollIntoView({ behavior: "smooth", block: "start" }); });
   var etat = { modele: null, vue: "v360", index: 0, jour: null, heure: null };
   var JOURS = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."];
   var MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
@@ -747,8 +759,6 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
     $("fiche-energie").innerHTML = m.type === "ev" ? svg("i-bolt") + "100 % électrique" : svg("i-leaf") + "Super hybride rechargeable";
     $("fiche-atouts").innerHTML = m.atouts.map(function (a) { return "<li>" + svg(a[0]) + "<strong>" + esc(a[1]) + "</strong><span>" + esc(a[2]) + "</span></li>"; }).join("");
     $("fiche-prix").textContent = prix(m.prix);
-    var lienEssai = "?modele=" + encodeURIComponent(m.id) + "#bloc-formulaire"; $("fiche-essai").href = lienEssai;
-    try { var u = new URL(location.href); u.searchParams.set("modele", m.id); history.replaceState(null, "", u.pathname + u.search + u.hash); } catch (e) {}
     var sp = SPECS[m.photos] || {}, ong = Object.keys(sp);
     $("tech-onglets").innerHTML = ong.map(function (k, i) { return '<button type="button" class="tech__onglet' + (i ? "" : " actif") + '" data-k="' + esc(k) + '">' + esc(k) + "</button>"; }).join("");
     function techMontre(k) {
@@ -1041,7 +1051,7 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
       "🚗 Modèle : BYD " + m.nom + "\n" +
       "📅 Créneau souhaité : " + dateLisible(d.date) + " à " + d.heure.replace(":", " h ") + "\n" +
       "📍 Lieu : " + CONFIG.lieu + "\n" +
-      "🪪 À apporter : mon permis de conduire\n" +
+      "🪪 À apporter : le permis du conducteur (moi ou mon chauffeur)\n" +
       "🧭 Itinéraire : " + CONFIG.itineraire + "\n\n" +
       "Un conseiller BYD Côte d'Ivoire m'appelle pour confirmer le créneau.";
   }
@@ -1059,7 +1069,7 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
       "&text=" + encodeURIComponent("Essai BYD " + m.nom) +
       "&dates=" + debutUTC(d) + "/" + finUTC(d) + "&ctz=Africa/Abidjan" +
       "&location=" + encodeURIComponent(CONFIG.lieu) +
-      "&details=" + encodeURIComponent("Créneau souhaité, confirmé par un conseiller BYD Côte d'Ivoire.\nPensez à votre permis de conduire.\nItinéraire : " + CONFIG.itineraire);
+      "&details=" + encodeURIComponent("Créneau souhaité, confirmé par un conseiller BYD Côte d'Ivoire.\nPensez au permis du conducteur (vous ou votre chauffeur).\nItinéraire : " + CONFIG.itineraire);
     $("bloc-formulaire").hidden = true;
     var c = $("bloc-confirmation"); c.hidden = false; c.focus();
     c.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1072,7 +1082,7 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
     var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//BYD Cote d'Ivoire//Essai//FR", "BEGIN:VEVENT",
       "UID:" + Date.now() + "@byd-ci", "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z",
       "DTSTART:" + debutUTC(d), "DTEND:" + finUTC(d), "SUMMARY:Essai BYD " + m.nom, "LOCATION:" + CONFIG.lieu.replace(/,/g, "\\,"),
-      "DESCRIPTION:Pensez à votre permis de conduire. Itinéraire : " + CONFIG.itineraire,
+      "DESCRIPTION:Pensez au permis du conducteur (vous ou votre chauffeur). Itinéraire : " + CONFIG.itineraire,
       "BEGIN:VALARM", "TRIGGER:-PT2H", "ACTION:DISPLAY", "DESCRIPTION:Essai BYD dans 2 heures", "END:VALARM",
       "END:VEVENT", "END:VCALENDAR"].join("\r\n");
     var a = document.createElement("a");

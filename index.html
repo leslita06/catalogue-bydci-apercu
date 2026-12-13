@@ -499,10 +499,10 @@ input.valide{border-color:#B8DCC8}
 
         <div class="permis">
           <div class="permis__icone"><svg class="ic"><use href="#i-id"/></svg></div>
-          <div><strong>Permis de conduire obligatoire</strong><span>Présentez votre permis de conduire valide à l'accueil le jour de l'essai : sans permis, l'essai ne peut pas avoir lieu.</span></div>
+          <div><strong>Permis de conduire obligatoire</strong><span>Le conducteur présente son permis valide à l'accueil : vous, ou votre chauffeur si vous n'avez pas le permis. Vous pouvez venir accompagné.</span></div>
         </div>
-        <label class="case case--permis"><input type="checkbox" id="permis" name="permis"><span>Je viendrai avec mon permis de conduire valide.</span></label>
-        <p class="erreur" id="err-permis" hidden>Le permis de conduire est indispensable pour faire l'essai.</p>
+        <label class="case case--permis"><input type="checkbox" id="permis" name="permis"><span>Le conducteur (moi ou mon chauffeur) aura un permis de conduire valide.</span></label>
+        <p class="erreur" id="err-permis" hidden>Un permis de conduire valide (le vôtre ou celui de votre chauffeur) est indispensable.</p>
 
         <div class="lieu">
           <div class="lieu__icone"><svg class="ic"><use href="#i-pin"/></svg></div>
@@ -541,7 +541,7 @@ input.valide{border-color:#B8DCC8}
           <div><dt><svg class="ic"><use href="#i-spark"/></svg>Modèle</dt><dd id="conf-modele"></dd></div>
           <div><dt><svg class="ic"><use href="#i-cal"/></svg>Créneau souhaité</dt><dd id="conf-creneau"></dd></div>
           <div><dt><svg class="ic"><use href="#i-pin"/></svg>Lieu</dt><dd>BYD CI, Route de l'Aéroport, Abidjan</dd></div>
-          <div><dt><svg class="ic"><use href="#i-id"/></svg>À apporter</dt><dd>Votre permis de conduire</dd></div>
+          <div><dt><svg class="ic"><use href="#i-id"/></svg>À apporter</dt><dd>Le permis du conducteur (vous ou votre chauffeur)</dd></div>
         </dl>
       </div>
       <p class="actions__titre">Gardez votre rendez-vous sous la main</p>
@@ -964,7 +964,7 @@ input.valide{border-color:#B8DCC8}
       "🚗 Modèle : BYD " + m.nom + "\n" +
       "📅 Créneau souhaité : " + dateLisible(d.date) + " à " + d.heure.replace(":", " h ") + "\n" +
       "📍 Lieu : " + CONFIG.lieu + "\n" +
-      "🪪 À apporter : mon permis de conduire\n" +
+      "🪪 À apporter : le permis du conducteur (moi ou mon chauffeur)\n" +
       "🧭 Itinéraire : " + CONFIG.itineraire + "\n\n" +
       "Un conseiller BYD Côte d'Ivoire m'appelle pour confirmer le créneau.";
   }
@@ -982,7 +982,7 @@ input.valide{border-color:#B8DCC8}
       "&text=" + encodeURIComponent("Essai BYD " + m.nom) +
       "&dates=" + debutUTC(d) + "/" + finUTC(d) + "&ctz=Africa/Abidjan" +
       "&location=" + encodeURIComponent(CONFIG.lieu) +
-      "&details=" + encodeURIComponent("Créneau souhaité, confirmé par un conseiller BYD Côte d'Ivoire.\nPensez à votre permis de conduire.\nItinéraire : " + CONFIG.itineraire);
+      "&details=" + encodeURIComponent("Créneau souhaité, confirmé par un conseiller BYD Côte d'Ivoire.\nPensez au permis du conducteur (vous ou votre chauffeur).\nItinéraire : " + CONFIG.itineraire);
     $("bloc-formulaire").hidden = true;
     var c = $("bloc-confirmation"); c.hidden = false; c.focus();
     c.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -995,7 +995,7 @@ input.valide{border-color:#B8DCC8}
     var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//BYD Cote d'Ivoire//Essai//FR", "BEGIN:VEVENT",
       "UID:" + Date.now() + "@byd-ci", "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z",
       "DTSTART:" + debutUTC(d), "DTEND:" + finUTC(d), "SUMMARY:Essai BYD " + m.nom, "LOCATION:" + CONFIG.lieu.replace(/,/g, "\\,"),
-      "DESCRIPTION:Pensez à votre permis de conduire. Itinéraire : " + CONFIG.itineraire,
+      "DESCRIPTION:Pensez au permis du conducteur (vous ou votre chauffeur). Itinéraire : " + CONFIG.itineraire,
       "BEGIN:VALARM", "TRIGGER:-PT2H", "ACTION:DISPLAY", "DESCRIPTION:Essai BYD dans 2 heures", "END:VALARM",
       "END:VEVENT", "END:VCALENDAR"].join("\r\n");
     var a = document.createElement("a");
