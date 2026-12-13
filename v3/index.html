@@ -1029,7 +1029,12 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
       campagne: params.get("campagne") || params.get("utm_campaign") || "", canal: params.get("utm_source") || "", site_web: ""
     };
     var bouton = $("bouton-envoi"); bouton.disabled = true; bouton.querySelector("span").textContent = "Réservation en cours…";
-    var envoi = CONFIG.endpoint
+    d.permis = "Oui (client ou chauffeur)";
+    var GF = {"url": "https://docs.google.com/forms/d/e/1FAIpQLScWcDjt7fsE0ARuKy2e0y9_0_i3KrGv8hTmm3Vf0kxiBCyyyQ/formResponse", "champs": {"modele": "entry.1414485061", "nom": "entry.855996402", "telephone": "entry.1106011632", "ville": "entry.999334984", "email": "entry.102714504", "profil": "entry.1685395907", "entreprise": "entry.532466048", "date": "entry.1317304339", "heure": "entry.1583477088", "permis": "entry.943014045", "consentement": "entry.62489712", "campagne": "entry.541775924", "canal": "entry.2016798719"}};
+    var fd = new URLSearchParams(); Object.keys(GF.champs).forEach(function (k) { if (d[k]) fd.append(GF.champs[k], d[k]); });
+    var envoi = GF.url
+      ? fetch(GF.url, { method: "POST", mode: "no-cors", body: fd })
+      : CONFIG.endpoint
       ? fetch(CONFIG.endpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(d) })
       : Promise.resolve("apercu");
     envoi.then(function (r) { derniere = { d: d, m: m }; confirmer(d, m, r === "apercu"); })
