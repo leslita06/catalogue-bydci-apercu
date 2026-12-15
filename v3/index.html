@@ -1136,7 +1136,7 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
   function confettis() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var cv = $("confettis"), ctx = cv.getContext("2d"), w = cv.width = cv.offsetWidth, h = cv.height = cv.offsetHeight;
-    var cols = ["#FF751F", "#36414F", "#FFB27F", "#00ADEF", "#ffffff"], P = [];
+    var cols = ["#D70C19", "#686D71", "#232222", "#ffffff"], P = [];
     for (var i = 0; i < 120; i++) P.push({ x: w / 2, y: 90, vx: (Math.random() - .5) * 11, vy: Math.random() * -9 - 3, s: Math.random() * 6 + 4, c: cols[i % 5], r: Math.random() * 6, vr: (Math.random() - .5) * .3 });
     var t = 0;
     (function boucle() {
