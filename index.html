@@ -424,12 +424,19 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
 #scene-img{transition:filter .3s,opacity .25s}
 .mod__carte img{background:#eceef0 !important}
 @keyframes miroir{to{background-position:-300% 0}}
-
-.heure-precise{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0 4px;font-size:13.5px;font-weight:600}
-.heure-precise input{font:inherit;padding:9px 12px;border:1px solid #d5d8db;border-radius:10px;background:#fff;min-width:120px}
-.heure-precise input:focus{outline:2px solid #D70C19;outline-offset:1px}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+.tranches{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 4px}
+.tranche span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:14px !important;text-align:center}
+.tranche b{font-size:14px}.tranche small{font-size:12px;opacity:.75;white-space:nowrap}
+@media (max-width:380px){.tranches{grid-template-columns:1fr}.tranche span{flex-direction:row;justify-content:space-between;padding:12px 14px}}
+.lieu--conf{margin:14px 0;text-align:left}.lieu--conf small{display:block;font-size:12px;opacity:.7}
+
+.case{align-items:flex-start !important}
+.case span{flex:1 1 auto;min-width:0;white-space:normal !important;overflow-wrap:break-word;line-height:1.45;display:block}
+.case--recontact{margin-top:12px !important}
+</style>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -539,7 +546,7 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
     <section class="carte" id="bloc-formulaire" aria-labelledby="titre-form">
       <div class="progression" aria-hidden="true"><div class="progression__barre" id="barre"></div></div>
       <h2 class="carte__titre" id="titre-form">Vos coordonnées</h2>
-      <p class="carte__intro">Un conseiller BYD vous appelle pour confirmer le créneau.</p>
+      <p class="carte__intro">Un conseiller BYD vous appelle pour fixer l'heure exacte.</p>
 
       <form id="form-essai" novalidate>
         <div class="resume-modele">
@@ -557,11 +564,10 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
             <button type="button" class="jours__fleche" id="jours-d" aria-label="Jours suivants"><svg class="ic"><use href="#i-right"/></svg></button>
           </div>
           <p class="erreur" id="err-date" hidden>Choisissez un jour.</p>
-          <div class="heures-tete"><span class="label"><svg class="ic"><use href="#i-clock"/></svg>Heure souhaitée</span><span class="aide" id="jour-choisi"></span></div>
-          <div class="heures-groupe"><small>Matin</small><div class="heures" id="heures-matin" role="radiogroup" aria-label="Heure du matin"></div></div>
-          <div class="heures-groupe"><small>Après-midi</small><div class="heures" id="heures-aprem" role="radiogroup" aria-label="Heure de l'après-midi"></div></div>
-          <div class="heure-precise"><label for="heure-precise">Une heure précise ? <span class="aide">(facultatif, 7 h 30 – 16 h 30, hors 11 h 30 – 13 h)</span></label><input type="time" id="heure-precise" min="07:30" max="16:30" step="300"></div>
-          <p class="erreur" id="err-heure" hidden>Choisissez une heure.</p>
+          <div class="heures-tete"><span class="label"><svg class="ic"><use href="#i-clock"/></svg>Moment de la journée</span><span class="aide" id="jour-choisi"></span></div>
+          <div class="tranches" id="tranches" role="radiogroup" aria-label="Moment de la journée"></div>
+          <p class="aide" id="tranches-vide" hidden>Plus aucune place ce jour-là : choisissez un autre jour.</p>
+          <p class="erreur" id="err-heure" hidden>Choisissez un moment de la journée.</p>
         </fieldset>
 
         <fieldset class="etape">
@@ -596,9 +602,9 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
             </div>
           </div>
           <div class="champ">
-            <label for="email">E-mail <span class="facultatif">(facultatif)</span></label>
+            <label for="email">E-mail <span class="facultatif">(pour recevoir votre récapitulatif)</span></label>
             <div class="saisie"><svg class="ic"><use href="#i-mail"/></svg><input type="email" id="email" name="email" autocomplete="email" maxlength="100" placeholder="vous@exemple.com"></div>
-            <p class="erreur" id="err-email" hidden>Adresse e-mail incomplète.</p>
+            <p class="erreur" id="err-email" hidden>Indiquez une adresse e-mail valide : votre récapitulatif y sera envoyé.</p>
           </div>
         </fieldset>
 
@@ -623,7 +629,7 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
           <span id="texte-consentement">J'accepte que BYD Côte d'Ivoire (CFAO Mobility) utilise mes coordonnées pour organiser mon essai et me recontacter à ce sujet.</span>
         </label>
         <p class="erreur" id="err-consentement" hidden>Votre accord est nécessaire pour organiser l'essai.</p>
-        <label class="case">
+        <label class="case case--recontact">
           <input type="checkbox" id="recontact" name="recontact">
           <span id="texte-recontact">J'accepte d'être contacté par BYD Côte d'Ivoire (CFAO Mobility) pour recevoir ses offres et nouveautés (facultatif).</span>
         </label>
@@ -643,12 +649,17 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
       <canvas id="confettis" aria-hidden="true"></canvas>
       <div class="confirmation__icone"><svg class="ic"><use href="#i-check"/></svg></div>
       <h2 id="conf-titre">Demande envoyée</h2>
-      <p class="confirmation__sous">Un conseiller vous appelle au <strong id="conf-tel"></strong> pour confirmer votre créneau.</p>
+      <p class="confirmation__sous">Un conseiller vous appelle au <strong id="conf-tel"></strong> pour fixer l'heure exacte. Votre récapitulatif vient de partir à <strong id="conf-email"></strong>.</p>
+      <div class="lieu lieu--conf">
+        <div class="lieu__icone"><svg class="ic"><use href="#i-pin"/></svg></div>
+        <div class="lieu__texte"><small>Adresse de l'essai</small><strong>BYD CI · Route de l'Aéroport, Abidjan</strong><span><svg class="ic"><use href="#i-clock"/></svg>Lundi – vendredi · 7 h 30 – 17 h</span></div>
+        <a class="bouton-sec" id="conf-itineraire" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-route"/></svg>Itinéraire</a>
+      </div>
       <div class="billet">
         <img id="conf-img" src="" alt="">
         <dl>
           <div><dt><svg class="ic"><use href="#i-spark"/></svg>Modèle</dt><dd id="conf-modele"></dd></div>
-          <div><dt><svg class="ic"><use href="#i-cal"/></svg>Créneau souhaité</dt><dd id="conf-creneau"></dd></div>
+          <div><dt><svg class="ic"><use href="#i-cal"/></svg>Jour et moment</dt><dd id="conf-creneau"></dd></div>
           <div><dt><svg class="ic"><use href="#i-pin"/></svg>Lieu</dt><dd>BYD CI, Route de l'Aéroport, Abidjan</dd></div>
           <div><dt><svg class="ic"><use href="#i-id"/></svg>À apporter</dt><dd>Le permis du conducteur (vous ou votre chauffeur)</dd></div>
         </dl>
@@ -663,7 +674,7 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
         <button type="button" class="action" id="act-copier"><svg class="ic"><use href="#i-copy"/></svg><span>Copier</span></button>
       </div>
       <button type="button" class="lien-discret" id="nouvelle">Réserver un autre essai</button>
-      <p class="apercu" id="bandeau-apercu" hidden>Aperçu : cette demande n'a pas été transmise au CRM (relais non branché).</p>
+      <p class="apercu" id="bandeau-apercu" hidden>Aperçu : cette demande n'a pas été transmise au CRM et aucun e-mail n'est parti (relais non branché).</p>
     </section>
   </main>
 
@@ -691,8 +702,12 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
     carte: "https://share.google/qS37ZKXNV0CaqaVEm",      // fiche Google de BYD CI (Drive › Liens utiles)
     lieu: "BYD CI, Route de l'Aéroport, Abidjan",
     // Jours et heures d'essai confirmés par M. Tertrin (08/12/2026) : du lundi au vendredi, 7 h 30 – 17 h
-    heuresMatin: ["07:30", "08:30", "09:30", "10:30", "11:30"],
-    heuresAprem: ["13:00", "14:00", "15:00", "16:00"],
+    // Tranches horaires (séance du 16/12/2026) : plusieurs clients possibles par tranche (2 à 3 commerciaux)
+    tranches: [
+      { id: "matinee", nom: "Matinée", horaire: "7 h 30 – 12 h", debut: "07:30", fin: "12:00" },
+      { id: "dejeuner", nom: "Pause déjeuner", horaire: "12 h – 14 h", debut: "12:00", fin: "14:00" },
+      { id: "apresmidi", nom: "Après-midi", horaire: "14 h – 17 h", debut: "14:00", fin: "17:00" }
+    ],
     joursFermes: [0, 6],   // samedi et dimanche fermés
     horizonJours: 21,
     dureeEssaiMin: 60
@@ -731,7 +746,10 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
   var $ = function (id) { return document.getElementById(id); };
   var form = $("form-essai");
   var params = new URLSearchParams(location.search);
-  var etat = { modele: null, vue: "v360", index: 0, jour: null, heure: null };
+  var etat = { modele: null, vue: "v360", index: 0, jour: null, heure: null }, COMPLETS = {};
+  function tranche(id) { for (var i = 0; i < CONFIG.tranches.length; i++) if (CONFIG.tranches[i].id === id) return CONFIG.tranches[i]; return null; }
+  function libTranche(id) { var t = tranche(id); return t ? t.nom.toLowerCase() + " (" + t.horaire + ")" : id; }
+  function libres(jour) { return CONFIG.tranches.filter(function (t) { return !COMPLETS[jour + "|" + t.id]; }); }
   var JOURS = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."];
   var MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
 
@@ -946,27 +964,35 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
   $("jours-d").addEventListener("click", function () { joursBox.scrollBy({ left: joursBox.clientWidth * .8 }); });
 
   function construireHeures() {
-    [["heures-matin", CONFIG.heuresMatin], ["heures-aprem", CONFIG.heuresAprem]].forEach(function (g) {
-      $(g[0]).innerHTML = etat.jour ? g[1].map(function (h) {
-        return '<label class="heure"><input type="radio" name="heure" value="' + h + '"' + (etat.heure === h ? " checked" : "") + "><span>" + h.replace(":", " h ") + "</span></label>";
-      }).join("") : "";
-    });
+    var dispo = etat.jour ? libres(etat.jour) : [];
+    if (etat.heure && !dispo.some(function (t) { return t.id === etat.heure; })) etat.heure = null;
+    $("tranches").innerHTML = dispo.map(function (t) {
+      return '<label class="heure tranche"><input type="radio" name="heure" value="' + t.id + '"' + (etat.heure === t.id ? " checked" : "") + "><span><b>" + t.nom + "</b><small>" + t.horaire + "</small></span></label>";
+    }).join("");
+    $("tranches-vide").hidden = !etat.jour || dispo.length > 0;
+  }
+  /* Tranches complètes : lues sur le relais CRM (onglet « RDV Test Drive ») et retirées de l'écran */
+  function chargerDispos() {
+    if (!CONFIG.endpoint) return;
+    fetch(CONFIG.endpoint + "?dispo=1", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.complets) return;
+      COMPLETS = {}; j.complets.forEach(function (k) { COMPLETS[k] = true; });
+      joursBox.querySelectorAll('input[name="jour"]').forEach(function (r) {
+        var plein = libres(r.value).length === 0; r.closest("label").hidden = plein;
+        if (plein && r.checked) { r.checked = false; etat.jour = null; }
+      });
+      if (!etat.jour) { var f = joursBox.querySelector('label:not([hidden]) input'); if (f) { f.checked = true; etat.jour = f.value; $("jour-choisi").textContent = dateLisible(f.value); } }
+      construireHeures(); majRecap();
+    }).catch(function () {});
   }
   form.addEventListener("change", function (e) {
     var t = e.target;
     if (t.name === "jour") {
-      etat.jour = t.value; etat.heure = null; $("heure-precise").value = ""; construireHeures(); cacher("err-date");
+      etat.jour = t.value; etat.heure = null; construireHeures(); cacher("err-date");
       $("jour-choisi").textContent = dateLisible(t.value);
-      document.querySelector('#heures-matin input, #heures-aprem input') && document.querySelector('#heures-matin input').focus({ preventScroll: true });
+      var t0 = document.querySelector('#tranches input'); if (t0) t0.focus({ preventScroll: true });
     }
     if (t.name === "heure") { etat.heure = t.value; cacher("err-heure"); }
-    if (t.name === "heure") { $("heure-precise").value = ""; }
-    if (t.id === "heure-precise") {
-      var v = t.value, ok = v && v >= "07:30" && v <= "16:30" && !(v > "11:30" && v < "13:00");
-      if (!v) { etat.heure = null; }
-      else if (!ok) { t.value = ""; etat.heure = null; montrer("err-heure"); $("err-heure").textContent = "Heure possible : 7 h 30 – 11 h 30 ou 13 h – 16 h 30."; }
-      else { etat.heure = v; document.querySelectorAll('input[name=heure]').forEach(function (r) { r.checked = false; }); cacher("err-heure"); $("err-heure").textContent = "Choisissez une heure."; }
-    }
     if (t.name === "profil") { $("champ-entreprise").hidden = t.value !== "Entreprise"; cacher("err-profil"); }
     if (t.id === "consentement" && t.checked) cacher("err-consentement");
     if (t.id === "permis" && t.checked) cacher("err-permis");
@@ -1001,14 +1027,14 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
 
   function majProgression() {
     var pts = [!!etat.modele, !!etat.jour, !!etat.heure, !!valeur("profil"), $("nom").value.trim().length > 2,
-      telOk($("telephone").value.replace(/\D/g, "")), $("ville").value.trim().length > 1, $("permis").checked, $("consentement").checked];
+      telOk($("telephone").value.replace(/\D/g, "")), $("ville").value.trim().length > 1, emailOk($("email").value.trim()) && !!$("email").value.trim(), $("permis").checked, $("consentement").checked];
     var ok = pts.filter(Boolean).length;
     $("barre").style.width = Math.round(ok / pts.length * 100) + "%";
   }
   function majRecap() {
     var m = etat.modele;
     $("cta-recap").textContent = etat.jour && etat.heure
-      ? "BYD " + m.nom + " · " + dateCourte(etat.jour) + " à " + etat.heure.replace(":", " h ")
+      ? "BYD " + m.nom + " · " + dateCourte(etat.jour) + " · " + tranche(etat.heure).nom.toLowerCase()
       : "BYD " + (m ? m.nom : "") + " · choisissez votre créneau";
   }
 
@@ -1038,13 +1064,13 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
     var premier = null, ok = true;
     function echec(err, el) { montrer(err); ok = false; if (!premier) premier = el; if (el && el.setAttribute) el.setAttribute("aria-invalid", "true"); }
     if (!etat.jour) echec("err-date", joursBox); else cacher("err-date");
-    if (!etat.heure) echec("err-heure", $("heures-matin")); else cacher("err-heure");
+    if (!etat.heure) echec("err-heure", $("tranches")); else cacher("err-heure");
     if (!valeur("profil")) echec("err-profil", form.querySelector('input[name="profil"]')); else cacher("err-profil");
     if ($("nom").value.trim().length < 3) echec("err-nom", $("nom")); else { cacher("err-nom"); $("nom").removeAttribute("aria-invalid"); }
     if (!telOk($("telephone").value.replace(/\D/g, ""))) echec("err-telephone", $("telephone")); else cacher("err-telephone");
     if ($("ville").value.trim().length < 2) echec("err-ville", $("ville")); else { cacher("err-ville"); $("ville").removeAttribute("aria-invalid"); }
     if (!$("permis").checked) echec("err-permis", $("permis")); else cacher("err-permis");
-    if (!emailOk($("email").value.trim())) echec("err-email", $("email")); else { cacher("err-email"); $("email").removeAttribute("aria-invalid"); }
+    if (!$("email").value.trim() || !emailOk($("email").value.trim())) echec("err-email", $("email")); else { cacher("err-email"); $("email").removeAttribute("aria-invalid"); }
     if (!$("consentement").checked) echec("err-consentement", $("consentement")); else cacher("err-consentement");
     if (premier) { premier.scrollIntoView({ behavior: "smooth", block: "center" }); if (premier.focus) premier.focus({ preventScroll: true }); }
     return ok;
@@ -1060,44 +1086,58 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
       modele: m.crm, nom: $("nom").value.trim(), telephone: "+225 " + c.replace(/(\d{2})(?=\d)/g, "$1 "),
       ville: $("ville").value.trim(), email: $("email").value.trim(), profil: valeur("profil"),
       entreprise: valeur("profil") === "Entreprise" ? $("entreprise").value.trim() : "",
-      date: etat.jour, heure: etat.heure,
-      consentement: "Oui — " + $("texte-consentement").textContent.trim() + ($("recontact").checked ? " » ; « " + $("texte-recontact").textContent.trim() : " » ; offres et nouveautés : refusé « "),
+      date: etat.jour, heure: tranche(etat.heure).nom + " (" + tranche(etat.heure).horaire + ")", tranche: etat.heure,
+      consentement: "Oui — " + $("texte-consentement").textContent.trim(),
       recontact: $("recontact").checked ? "Oui" : "Non",
       campagne: params.get("campagne") || params.get("utm_campaign") || "", canal: params.get("utm_source") || "", site_web: ""
     };
     var bouton = $("bouton-envoi"); bouton.disabled = true; bouton.querySelector("span").textContent = "Réservation en cours…";
     d.permis = "Oui (client ou chauffeur)";
-    var envoi = CONFIG.endpoint
-      ? fetch(CONFIG.endpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(d) })
+    var GF = { url: "", champs: {} };
+    var fd = new URLSearchParams(); Object.keys(GF.champs).forEach(function (k) { if (d[k]) fd.append(GF.champs[k], d[k]); });
+    var envoi = (GF.url && !CONFIG.endpoint)
+      ? new Promise(function (ok) {
+          var nomf = "gf" + Date.now(), ifr = document.createElement("iframe"), f = document.createElement("form");
+          ifr.name = nomf; ifr.style.display = "none"; f.action = GF.url; f.method = "POST"; f.target = nomf; f.style.display = "none";
+          fd.forEach(function (v, k) { var i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = v; f.appendChild(i); });
+          document.body.appendChild(ifr); document.body.appendChild(f);
+          ifr.onload = function () { ok(); }; f.submit(); setTimeout(ok, 4000);
+        })
+      : CONFIG.endpoint
+      ? fetch(CONFIG.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(d) })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            if (j && j.erreur === "complet") { COMPLETS[d.date + "|" + d.tranche] = true; construireHeures(); throw "complet"; }
+            if (!j || !j.ok) throw "echec";
+          })
       : Promise.resolve("apercu");
     envoi.then(function (r) { derniere = { d: d, m: m }; confirmer(d, m, r === "apercu"); })
-      .catch(function () { montrer("err-envoi"); })
+      .catch(function (x) { $("err-envoi").textContent = x === "complet" ? "Ce moment vient d'être complet : choisissez-en un autre." : "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez."; montrer("err-envoi"); })
       .then(function () { bouton.disabled = false; bouton.querySelector("span").textContent = "Je réserve mon essai"; });
   });
 
   /* ---------- Confirmation et partages ---------- */
   function debutUTC(d) { // Abidjan = UTC+0
-    return d.date.replace(/-/g, "") + "T" + d.heure.replace(":", "") + "00Z";
+    return d.date.replace(/-/g, "") + "T" + tranche(d.tranche).debut.replace(":", "") + "00Z";
   }
   function finUTC(d) {
-    var p = d.date.split("-"), h = d.heure.split(":");
-    var f = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], +h[0], +h[1] + CONFIG.dureeEssaiMin));
-    return f.toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+    return d.date.replace(/-/g, "") + "T" + tranche(d.tranche).fin.replace(":", "") + "00Z";
   }
   function texteRecap(d, m) {
     return "Mon essai BYD est réservé ✅\n\n" +
       "🚗 Modèle : BYD " + m.nom + "\n" +
-      "📅 Créneau souhaité : " + dateLisible(d.date) + " à " + d.heure.replace(":", " h ") + "\n" +
+      "📅 Quand : " + dateLisible(d.date) + ", " + libTranche(d.tranche) + "\n" +
       "📍 Lieu : " + CONFIG.lieu + "\n" +
       "🪪 À apporter : le permis du conducteur (moi ou mon chauffeur)\n" +
       "🧭 Itinéraire : " + CONFIG.itineraire + "\n\n" +
-      "Un conseiller BYD Côte d'Ivoire m'appelle pour confirmer le créneau.";
+      "Un conseiller BYD Côte d'Ivoire m'appelle pour fixer l'heure exacte.";
   }
   function confirmer(d, m, apercu) {
     $("conf-titre").textContent = "C'est noté, " + d.nom.split(" ")[0] + " !";
     $("conf-tel").textContent = d.telephone;
     $("conf-modele").textContent = "BYD " + m.nom;
-    $("conf-creneau").textContent = dateLisible(d.date) + " à " + d.heure.replace(":", " h ");
+    $("conf-creneau").textContent = dateLisible(d.date) + ", " + libTranche(d.tranche);
+    $("conf-email").textContent = d.email; $("conf-itineraire").href = CONFIG.itineraire;
     $("conf-img").src = photo(m, "gal", 0);
     $("bandeau-apercu").hidden = !apercu;
     var txt = texteRecap(d, m);
@@ -1107,7 +1147,7 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
       "&text=" + encodeURIComponent("Essai BYD " + m.nom) +
       "&dates=" + debutUTC(d) + "/" + finUTC(d) + "&ctz=Africa/Abidjan" +
       "&location=" + encodeURIComponent(CONFIG.lieu) +
-      "&details=" + encodeURIComponent("Créneau souhaité, confirmé par un conseiller BYD Côte d'Ivoire.\nPensez au permis du conducteur (vous ou votre chauffeur).\nItinéraire : " + CONFIG.itineraire);
+      "&details=" + encodeURIComponent("Heure exacte fixée par un conseiller BYD Côte d'Ivoire.\nPensez au permis du conducteur (vous ou votre chauffeur).\nItinéraire : " + CONFIG.itineraire);
     $("bloc-formulaire").hidden = true;
     var c = $("bloc-confirmation"); c.hidden = false; c.focus();
     c.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1157,6 +1197,7 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
   var memo = restaurer();
   choisir(trouver(params.get("modele")) || trouver(memo) || MODELES[0], false);
   demarrerAuto();
+  // chargerDispos(); // désactivé (consigne 17/12) : toutes les tranches restent visibles
 })();
 
 </script>
