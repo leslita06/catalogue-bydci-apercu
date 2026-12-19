@@ -623,6 +623,10 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
           <span id="texte-consentement">J'accepte que BYD Côte d'Ivoire (CFAO Mobility) utilise mes coordonnées pour organiser mon essai et me recontacter à ce sujet.</span>
         </label>
         <p class="erreur" id="err-consentement" hidden>Votre accord est nécessaire pour organiser l'essai.</p>
+        <label class="case">
+          <input type="checkbox" id="recontact" name="recontact">
+          <span id="texte-recontact">J'accepte d'être contacté par BYD Côte d'Ivoire (CFAO Mobility) pour recevoir ses offres et nouveautés (facultatif).</span>
+        </label>
 
         <div class="piege" aria-hidden="true"><label for="site_web">Ne pas remplir</label><input type="text" id="site_web" name="site_web" tabindex="-1" autocomplete="off"></div>
 
@@ -1057,7 +1061,8 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
       ville: $("ville").value.trim(), email: $("email").value.trim(), profil: valeur("profil"),
       entreprise: valeur("profil") === "Entreprise" ? $("entreprise").value.trim() : "",
       date: etat.jour, heure: etat.heure,
-      consentement: "Oui — " + $("texte-consentement").textContent.trim(),
+      consentement: "Oui — " + $("texte-consentement").textContent.trim() + ($("recontact").checked ? " » ; « " + $("texte-recontact").textContent.trim() : " » ; offres et nouveautés : refusé « "),
+      recontact: $("recontact").checked ? "Oui" : "Non",
       campagne: params.get("campagne") || params.get("utm_campaign") || "", canal: params.get("utm_source") || "", site_web: ""
     };
     var bouton = $("bouton-envoi"); bouton.disabled = true; bouton.querySelector("span").textContent = "Réservation en cours…";
