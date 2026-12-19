@@ -424,6 +424,10 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
 #scene-img{transition:filter .3s,opacity .25s}
 .mod__carte img{background:#eceef0 !important}
 @keyframes miroir{to{background-position:-300% 0}}
+
+.heure-precise{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0 4px;font-size:13.5px;font-weight:600}
+.heure-precise input{font:inherit;padding:9px 12px;border:1px solid #d5d8db;border-radius:10px;background:#fff;min-width:120px}
+.heure-precise input:focus{outline:2px solid #D70C19;outline-offset:1px}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
@@ -556,6 +560,7 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
           <div class="heures-tete"><span class="label"><svg class="ic"><use href="#i-clock"/></svg>Heure souhaitée</span><span class="aide" id="jour-choisi"></span></div>
           <div class="heures-groupe"><small>Matin</small><div class="heures" id="heures-matin" role="radiogroup" aria-label="Heure du matin"></div></div>
           <div class="heures-groupe"><small>Après-midi</small><div class="heures" id="heures-aprem" role="radiogroup" aria-label="Heure de l'après-midi"></div></div>
+          <div class="heure-precise"><label for="heure-precise">Une heure précise ? <span class="aide">(facultatif, 7 h 30 – 16 h 30, hors 11 h 30 – 13 h)</span></label><input type="time" id="heure-precise" min="07:30" max="16:30" step="300"></div>
           <p class="erreur" id="err-heure" hidden>Choisissez une heure.</p>
         </fieldset>
 
@@ -946,11 +951,18 @@ input[type=text],input[type=tel],input[type=email],.saisie--liste select,.tel{bo
   form.addEventListener("change", function (e) {
     var t = e.target;
     if (t.name === "jour") {
-      etat.jour = t.value; etat.heure = null; construireHeures(); cacher("err-date");
+      etat.jour = t.value; etat.heure = null; $("heure-precise").value = ""; construireHeures(); cacher("err-date");
       $("jour-choisi").textContent = dateLisible(t.value);
       document.querySelector('#heures-matin input, #heures-aprem input') && document.querySelector('#heures-matin input').focus({ preventScroll: true });
     }
     if (t.name === "heure") { etat.heure = t.value; cacher("err-heure"); }
+    if (t.name === "heure") { $("heure-precise").value = ""; }
+    if (t.id === "heure-precise") {
+      var v = t.value, ok = v && v >= "07:30" && v <= "16:30" && !(v > "11:30" && v < "13:00");
+      if (!v) { etat.heure = null; }
+      else if (!ok) { t.value = ""; etat.heure = null; montrer("err-heure"); $("err-heure").textContent = "Heure possible : 7 h 30 – 11 h 30 ou 13 h – 16 h 30."; }
+      else { etat.heure = v; document.querySelectorAll('input[name=heure]').forEach(function (r) { r.checked = false; }); cacher("err-heure"); $("err-heure").textContent = "Choisissez une heure."; }
+    }
     if (t.name === "profil") { $("champ-entreprise").hidden = t.value !== "Entreprise"; cacher("err-profil"); }
     if (t.id === "consentement" && t.checked) cacher("err-consentement");
     if (t.id === "permis" && t.checked) cacher("err-permis");
